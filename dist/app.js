@@ -399,6 +399,14 @@
         nav_about: 'Historie & ISO',
         nav_contact: 'Kontakt',
         nav_cta: '24/7 Beratung',
+        studio_hero_kicker: 'NATIONAL SECURITY AUSTRIA',
+        studio_hero_title: 'Sicherheit.\nMit Verantwortung.',
+        studio_hero_copy: 'Für Menschen, Unternehmen und das, was ihnen wichtig ist. Diskret, erfahren und persönlich für Sie da.',
+        studio_hero_services: 'Leistungen entdecken',
+        studio_hero_contact: 'Mit uns sprechen',
+        studio_hero_bottom: 'SICHERHEIT & ERMITTLUNG · SEIT 2004',
+        studio_scroll: 'MEHR ENTDECKEN',
+        studio_emergency: 'IM NOTFALL FÜR SIE DA',
         new_hero_eyebrow: 'SICHERHEIT & ERMITTLUNG · SEIT 2004',
         new_hero_title: 'Sicherheit, die\nweiterdenkt.',
         new_hero_description: 'Für Menschen, Unternehmen und das, was ihnen wichtig ist. Mit Erfahrung, Diskretion und einem klaren Blick für jede Situation.',
@@ -437,7 +445,7 @@
         stat_5_title: 'Zufriedene Kunden',
         stat_5_sub: 'Im In- und Ausland schätzen unsere Kunden die Dienstleistungen der NSA.',
         srv_badge: 'LEISTUNGS-PORTFOLIO',
-        srv_title: 'Unsere 12 Sicherheits- & Ermittlungsservices',
+        srv_title: 'Unsere Leistungen.',
         srv_subtitle: 'Von der 24h-Notrufzentrale über klassische Detekteiarbeit bis zur zertifizierten Datenträgervernichtung und kommunalen Sicherheitsdiensten – alles aus einer Hand.',
         cat_all: 'Alle Services (12)',
         cat_guarding: 'Bewachung & Schutz',
@@ -549,6 +557,14 @@
         nav_about: 'History & ISO',
         nav_contact: 'Contact',
         nav_cta: '24/7 Consultation',
+        studio_hero_kicker: 'NATIONAL SECURITY AUSTRIA',
+        studio_hero_title: 'Security.\nWith responsibility.',
+        studio_hero_copy: 'For people, businesses and what matters most to them. Discreet, experienced and personally here for you.',
+        studio_hero_services: 'Explore our services',
+        studio_hero_contact: 'Talk to us',
+        studio_hero_bottom: 'SECURITY & INVESTIGATION · SINCE 2004',
+        studio_scroll: 'DISCOVER MORE',
+        studio_emergency: 'HERE FOR YOU IN AN EMERGENCY',
         new_hero_eyebrow: 'SECURITY & INVESTIGATION · SINCE 2004',
         new_hero_title: 'Security with\nforesight.',
         new_hero_description: 'For people, businesses and what matters most to them. With experience, discretion and a clear perspective on every situation.',
@@ -587,7 +603,7 @@
         stat_5_title: 'Satisfied Clients',
         stat_5_sub: 'Clients in Austria and abroad value NSA’s services.',
         srv_badge: 'SERVICE PORTFOLIO',
-        srv_title: 'Our 12 Security & Investigation Services',
+        srv_title: 'Our services.',
         srv_subtitle: 'From our 24/7 emergency control center and corporate detective investigations to certified data destruction and municipal services – comprehensive protection from a single source.',
         cat_all: 'All Services (12)',
         cat_guarding: 'Guarding & Protection',
@@ -1173,6 +1189,22 @@
         });
       }, { threshold: 0.1 });
       document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+      // Reveal the company milestones as they enter the viewport.
+      const history = document.querySelector('.history-section');
+      if (history && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const milestones = history.querySelectorAll('.history-heading, .history-list li');
+        history.classList.add('history-motion');
+        const historyObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('history-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15, rootMargin: '0px 0px -30px 0px' });
+        milestones.forEach(item => historyObserver.observe(item));
+      }
 
       const counterObserver = new IntersectionObserver((entries, obs) => {
         entries.forEach(entry => {
