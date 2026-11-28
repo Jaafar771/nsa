@@ -435,20 +435,15 @@
         hud_q1: '24h-Notrufzentrale & Alarmbetreuung',
         hud_q2: 'Detektei & Wirtschaftsermittlungen',
         hud_q3: 'Objektschutz, Werkschutz & Drohnen',
-        quick_kicker: 'NSA SECURITY',
-        quick_title: 'Wie können wir helfen?',
-        quick_description: 'Wählen Sie den passenden Weg, um uns zu erreichen.',
-        quick_phone: '24/7 telefonisch',
-        quick_email: 'E-Mail schreiben',
-        quick_form_label: 'Ihre Anfrage',
-        quick_form: 'Zum Kontaktformular',
-        quick_button: 'Kontakt',
         ops_intro: 'Zwei Standorte. Ein direkter Draht zu Ihrer Sicherheit.',
         ops_available: '24/7 für Sie erreichbar',
         ops_services: 'DIREKT ZU UNSEREN EINSATZBEREICHEN',
         footer_intro_copy: 'Erzählen Sie uns, was Sie schützen möchten. Wir sind persönlich für Sie da.',
-        photo_credit: 'Wien-Foto: Fabian Lackner',
-        photo_modified: 'zugeschnitten und farblich angepasst',
+        footer_locations: 'Wien · Leobersdorf · Österreich',
+        history_we_are: 'WIR SIND',
+        m1_date: '11. Februar 2004',
+        history_worldwide: 'WELTWEIT',
+        history_vienna: 'WIEN',
         history_milestone: 'MEILENSTEIN',
         stat_1_title: 'Jahre Erfahrung',
         stat_1_sub: 'Gegründet am 11.02.2004',
@@ -505,15 +500,15 @@
         bar_3: 'Flexibilität & Reaktionsgeschwindigkeit',
         bar_4: 'Kundennähe & individuelle Lösungen',
         history_since: 'SEIT 2004', history_today: 'HEUTE', hist_badge: 'UNTERNEHMENSHISTORIE SEIT 2004',
-        hist_title: 'Wir sind Österreichs größte Detektei',
-        m1_title: 'Gründung durch Wolfgang Höfer',
-        m1_desc: 'Gründung der NSA Bewachungs-Detektei GmbH in Wiener Neustadt zur Vereinigung höchster Ermittlungs- und Sicherheitsstandards.',
-        m2_title: 'Leitbetriebe Austria',
-        m2_desc: 'Aufnahme in den Kreis der Leitbetriebe Austria – feierliche Zertifikatsübergabe durch Außenminister Dr. Michael Spindelegger.',
-        m3_title: 'Internationale Expansion',
-        m3_desc: 'Ausweitung der Ermittlungs-, Begleit- und Personenschutz-Operationen auf internationale Einsätze.',
-        m4_title: 'Quality Austria ISO',
-        m4_desc: 'Erfolgreiche ISO-Zertifizierung durch Quality Austria in Wien als Bestätigung höchster Prozessqualität.',
+        hist_title: 'Österreichs größte Detektei',
+        m1_title: 'Gründung NSA Bewachungs-Detektei GmbH',
+        m1_desc: 'Der Sprung in die Selbstständigkeit – aus einer Marktlücke entsteht ein Business.',
+        m2_title: 'Auszeichnung Leitbetriebe Austria',
+        m2_desc: 'Außenminister Spindelegger überreicht unserem Gründer Wolfgang Höfer das Zertifikat der Leitbetriebe Austria – ein Kennzeichen für Unternehmen mit besonders hohen Qualitätsstandards.',
+        m3_title: 'International gefragt',
+        m3_desc: 'Die NSA Bewachungs-Detektei weitet ihre Dienstleistungen auf den internationalen Markt aus.',
+        m4_title: 'Höchste Qualität garantiert',
+        m4_desc: 'Quality Austria zertifiziert die NSA nach höchsten Qualitätsstandards im Rahmen der international gültigen ISO-Normen für Managementsysteme.',
         m5_title: 'DJI Matrice 4T Drohnenflotte',
         m5_desc: 'Autonome Wärmebild-Luftüberwachung großflächiger Industriezonen im südlichen Niederösterreich.',
         clients_badge: 'REFERENZEN & AUFTRAGGEBER',
@@ -608,20 +603,15 @@
         hud_q1: '24/7 Emergency Control Center & Alarm Response',
         hud_q2: 'Private Detective & Corporate Investigation',
         hud_q3: 'Property Protection, Industrial & Drone Security',
-        quick_kicker: 'NSA SECURITY',
-        quick_title: 'How can we help?',
-        quick_description: 'Choose how you would like to reach us.',
-        quick_phone: 'Call us 24/7',
-        quick_email: 'Send an email',
-        quick_form_label: 'Your inquiry',
-        quick_form: 'Go to contact form',
-        quick_button: 'Contact',
         ops_intro: 'Two locations. A direct line to your security.',
         ops_available: 'Here for you 24/7',
         ops_services: 'EXPLORE OUR KEY SERVICES',
         footer_intro_copy: 'Tell us what matters to you. Our team is here to help.',
-        photo_credit: 'Vienna photo: Fabian Lackner',
-        photo_modified: 'cropped and color adjusted',
+        footer_locations: 'Vienna · Leobersdorf · Austria',
+        history_we_are: 'WE ARE',
+        m1_date: '11 February 2004',
+        history_worldwide: 'WORLDWIDE',
+        history_vienna: 'VIENNA',
         history_milestone: 'MILESTONE',
         stat_1_title: 'Years Experience',
         stat_1_sub: 'Founded Feb 11, 2004',
@@ -678,15 +668,15 @@
         bar_3: 'Flexibility & Response Speed',
         bar_4: 'Customer Proximity & Tailored Solutions',
         history_since: 'SINCE 2004', history_today: 'TODAY', hist_badge: 'COMPANY HERITAGE SINCE 2004',
-        hist_title: 'Austria’s Largest Detective & Security Agency',
-        m1_title: 'Founded by Wolfgang Höfer',
-        m1_desc: 'Establishment of NSA Bewachungs-Detektei GmbH in Wiener Neustadt uniting high-level investigation and guarding standards.',
-        m2_title: 'Leitbetriebe Austria Award',
-        m2_desc: 'Official induction into Leitbetriebe Austria – certificate formally presented by Foreign Minister Dr. Michael Spindelegger.',
-        m3_title: 'International Expansion',
-        m3_desc: 'Expansion of investigative, executive accompaniment, and close protection operations worldwide.',
-        m4_title: 'Quality Austria ISO',
-        m4_desc: 'Successful ISO quality management certification by Quality Austria in Vienna.',
+        hist_title: 'Austria’s largest detective agency',
+        m1_title: 'Founding of NSA Bewachungs-Detektei GmbH',
+        m1_desc: 'A leap into self-employment: a gap in the market becomes a business.',
+        m2_title: 'Leitbetriebe Austria award',
+        m2_desc: 'Foreign Minister Spindelegger presents founder Wolfgang Höfer with the Leitbetriebe Austria certificate, recognising companies with particularly high quality standards.',
+        m3_title: 'International demand',
+        m3_desc: 'NSA Bewachungs-Detektei expands its services into the international market.',
+        m4_title: 'Quality assured',
+        m4_desc: 'Quality Austria certifies NSA to high quality standards under internationally recognised ISO standards for management systems.',
         m5_title: 'DJI Matrice 4T Drone Fleet',
         m5_desc: 'Autonomous thermal aerial surveillance of major industrial zones in Southern Lower Austria.',
         clients_badge: 'CLIENTS & PARTNERS',
@@ -1256,9 +1246,9 @@
           let active = 0;
           milestones.forEach((item, i) => { if (item.getBoundingClientRect().top < anchor) active = i; });
           milestones.forEach((item, i) => item.classList.toggle('history-current', i === active));
-          const text = active === 4 ? i18n[currentLang].history_today : years[active];
+          const text = years[active];
           if (readout.textContent !== text) { readout.textContent = text; readout.classList.remove('year-pop'); void readout.offsetWidth; readout.classList.add('year-pop'); }
-          index.textContent = String(active + 1).padStart(2, '0') + ' / 05';
+          index.textContent = String(active + 1).padStart(2, '0') + ' / ' + String(milestones.length).padStart(2, '0');
         };
         refreshHistoryProgress = update;
         const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
@@ -1415,14 +1405,6 @@
 
     function initQuickTools() {
       const topButton = document.getElementById('back-to-top');
-      const toggle = document.getElementById('quick-contact-toggle');
-      const panel = document.getElementById('quick-contact-panel');
-      const close = () => { panel.hidden = true; toggle.setAttribute('aria-expanded', 'false'); };
-      toggle.addEventListener('click', () => { const opening = panel.hidden; panel.hidden = !opening; toggle.setAttribute('aria-expanded', String(opening)); });
-      document.getElementById('quick-contact-close').addEventListener('click', close);
-      document.getElementById('quick-contact-form').addEventListener('click', close);
-      document.addEventListener('click', event => { if (!event.target.closest('.quick-tools')) close(); });
-      document.addEventListener('keydown', event => { if (event.key === 'Escape') close(); });
       const updateTop = () => { topButton.hidden = window.scrollY < 450; };
       topButton.addEventListener('click', () => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
       window.addEventListener('scroll', updateTop, { passive: true });
