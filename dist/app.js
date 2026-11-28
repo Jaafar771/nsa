@@ -1,5 +1,6 @@
 
     let currentLang = 'de';
+    let refreshHistoryProgress = () => {};
     document.getElementById('lang-de').setAttribute('aria-pressed','true');
     document.getElementById('lang-en').setAttribute('aria-pressed','false');
     let currentCategory = 'all';
@@ -434,6 +435,13 @@
         hud_q1: '24h-Notrufzentrale & Alarmbetreuung',
         hud_q2: 'Detektei & Wirtschaftsermittlungen',
         hud_q3: 'Objektschutz, Werkschutz & Drohnen',
+        ops_intro: 'Zwei Standorte. Ein direkter Draht zu Ihrer Sicherheit.',
+        ops_available: '24/7 für Sie erreichbar',
+        ops_services: 'DIREKT ZU UNSEREN EINSATZBEREICHEN',
+        footer_intro_copy: 'Erzählen Sie uns, was Sie schützen möchten. Wir sind persönlich für Sie da.',
+        photo_credit: 'Wien-Foto: Fabian Lackner',
+        photo_modified: 'zugeschnitten und farblich angepasst',
+        history_milestone: 'MEILENSTEIN',
         stat_1_title: 'Jahre Erfahrung',
         stat_1_sub: 'Gegründet am 11.02.2004',
         stat_2_title: 'Betreute Projekte',
@@ -455,7 +463,7 @@
         card_inquire: 'Anfragen',
         cfg_badge: '3-STUFEN SICHERHEITS-ASSISTENT',
         cfg_title: 'Individuelles NSA-Sicherheitsbriefing erstellen',
-        cfg_sub: 'Konfigurieren Sie in drei Klicks Ihre Ausgangslage – unser System erstellt sofort Ihre maßgeschneiderte Einsatzempfehlung inklusive Reaktionszeit und Normen-Zertifizierung.',
+        cfg_sub: 'Wählen Sie Ihr Profil, Ihren Sicherheitsbedarf und den gewünschten Zeitraum. Sie erhalten eine erste Orientierung, die Sie direkt in Ihre Anfrage übernehmen können.',
         step1_lbl: 'SCHRITT 01 // AUFTRAGGEBER-PROFIL',
         s1_ent: 'Unternehmen & Industrie',
         s1_priv: 'Privatperson / Familie',
@@ -527,7 +535,7 @@
         succ_title: 'Anfrage erfolgreich übermittelt',
         succ_desc: 'Vielen Dank für Ihr Vertrauen. Ein Sicherheitsberater der NSA Bewachungs-Detektei GmbH wird sich umgehend diskret mit Ihnen in Verbindung setzen.',
         succ_btn: 'Weitere Anfrage senden',
-        footer_kicker_new: 'PERSÖNLICH FÜR SIE DA', footer_headline_new: 'Sicherheit beginnt mit einem Gespräch.', footer_cta_new: 'Kontakt aufnehmen', footer_about: 'NSA Bewachungs-Detektei GmbH – Schützt bereits seit mehr als 22 Jahren, was Ihnen wichtig ist. Österreichweit und international.',
+        footer_kicker_new: 'PERSÖNLICH FÜR SIE DA', footer_headline_new: 'Sicherheit beginnt mit einem Gespräch.', footer_cta_new: 'Kontakt aufnehmen', footer_about: 'Seit 2004 begleiten wir Menschen, Unternehmen und öffentliche Einrichtungen mit Sicherheits- und Ermittlungsdienstleistungen – in Österreich und international.',
         footer_srv_title: 'Kernleistungen',
         fs_1: '24h-Notrufzentrale & Alarmbetreuung',
         fs_2: 'Objektschutz & Werkschutz',
@@ -592,6 +600,13 @@
         hud_q1: '24/7 Emergency Control Center & Alarm Response',
         hud_q2: 'Private Detective & Corporate Investigation',
         hud_q3: 'Property Protection, Industrial & Drone Security',
+        ops_intro: 'Two locations. A direct line to your security.',
+        ops_available: 'Here for you 24/7',
+        ops_services: 'EXPLORE OUR KEY SERVICES',
+        footer_intro_copy: 'Tell us what matters to you. Our team is here to help.',
+        photo_credit: 'Vienna photo: Fabian Lackner',
+        photo_modified: 'cropped and color adjusted',
+        history_milestone: 'MILESTONE',
         stat_1_title: 'Years Experience',
         stat_1_sub: 'Founded Feb 11, 2004',
         stat_2_title: 'Completed Projects',
@@ -613,7 +628,7 @@
         card_inquire: 'Inquire',
         cfg_badge: '3-STEP SECURITY RISK & SOLUTION CONFIGURATOR',
         cfg_title: 'Generate Your Custom NSA Security Briefing',
-        cfg_sub: 'Configure your operational profile in three clicks – our system immediately generates your tailored deployment briefing including response time and ISO/ÖNORM certifications.',
+        cfg_sub: 'Choose your profile, security needs and timeframe. You will receive an initial overview to include in your inquiry.',
         step1_lbl: 'STEP 01 // CLIENT PROFILE',
         s1_ent: 'Enterprise & Industry',
         s1_priv: 'Private Individual / Family',
@@ -685,7 +700,7 @@
         succ_title: 'Inquiry Successfully Transmitted',
         succ_desc: 'Thank you for your trust. A senior security consultant at NSA Bewachungs-Detektei GmbH will contact you discreetly right away.',
         succ_btn: 'Send Another Inquiry',
-        footer_kicker_new: 'HERE FOR YOU', footer_headline_new: 'Security starts with a conversation.', footer_cta_new: 'Contact us', footer_about: 'NSA Bewachungs-Detektei GmbH – Protecting what matters most to you for over 22 years. Across Austria and internationally.',
+        footer_kicker_new: 'HERE FOR YOU', footer_headline_new: 'Security starts with a conversation.', footer_cta_new: 'Contact us', footer_about: 'Since 2004, we have supported individuals, businesses and public institutions with security and investigation services in Austria and internationally.',
         footer_srv_title: 'Core Services',
         fs_1: '24/7 Emergency Control Center & Alarm Response',
         fs_2: 'Property & Industrial Site Protection',
@@ -830,7 +845,11 @@
         grid.className = 'mt-10 grid grid-cols-1 md:grid-cols-2 gap-4';
         filtered.forEach(srv => {
           const row = document.createElement('div');
-          row.className = 'glass-panel rounded-2xl p-4 flex items-center justify-between gap-4 hover:border-crimson-500/50 transition cursor-pointer group';
+          row.className = 'service-row glass-panel rounded-2xl p-4 flex items-center justify-between gap-4 hover:border-crimson-500/50 transition cursor-pointer group';
+          row.tabIndex = 0;
+          row.setAttribute('role', 'button');
+          row.setAttribute('aria-label', srv.title[currentLang]);
+          row.addEventListener('keydown', event => { if (event.target === row && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); openServiceModal(srv.id); } });
           row.onclick = () => openServiceModal(srv.id);
 
           row.innerHTML = `
@@ -891,6 +910,7 @@
     function setStep(stepNum, val) {
       wizardState[`step${stepNum}`] = val;
       document.querySelectorAll(`.step${stepNum}-btn`).forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.val === val));
         if (btn.dataset.val === val) {
           btn.className = `step${stepNum}-btn p-3 rounded-xl bg-crimson-600 text-white font-semibold text-xs ${stepNum === 2 ? 'text-left' : 'text-center'} shadow-lg shadow-crimson-600/20 transition`;
         } else {
@@ -1034,6 +1054,7 @@
 
       renderServices();
       renderBriefing();
+      refreshHistoryProgress();
     }
 
     // Service Detail Modal
@@ -1190,10 +1211,15 @@
       }, { threshold: 0.1 });
       document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-      // Reveal the company milestones as they enter the viewport.
+      // A scroll-linked timeline with accessible static fallbacks.
       const history = document.querySelector('.history-section');
       if (history && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const milestones = history.querySelectorAll('.history-heading, .history-list li');
+        const heading = history.querySelector('.history-heading');
+        const timeline = history.querySelector('.history-list');
+        const milestones = Array.from(timeline.querySelectorAll('li'));
+        const readout = history.querySelector('.history-current-year');
+        const index = history.querySelector('.history-current-index');
+        const years = ['2004', '2010', '2016', '2017'];
         history.classList.add('history-motion');
         const historyObserver = new IntersectionObserver((entries, observer) => {
           entries.forEach(entry => {
@@ -1202,8 +1228,27 @@
               observer.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.15, rootMargin: '0px 0px -30px 0px' });
-        milestones.forEach(item => historyObserver.observe(item));
+        }, { threshold: 0.12, rootMargin: '0px 0px -20px 0px' });
+        [heading, ...milestones].forEach(item => historyObserver.observe(item));
+        let queued = false;
+        const update = () => {
+          queued = false;
+          const rect = timeline.getBoundingClientRect();
+          const anchor = window.innerHeight * .62;
+          const progress = Math.max(0, Math.min(1, (anchor - rect.top) / Math.max(1, rect.height)));
+          timeline.style.setProperty('--history-progress', progress.toFixed(4));
+          let active = 0;
+          milestones.forEach((item, i) => { if (item.getBoundingClientRect().top < anchor) active = i; });
+          milestones.forEach((item, i) => item.classList.toggle('history-current', i === active));
+          const text = active === 4 ? i18n[currentLang].history_today : years[active];
+          if (readout.textContent !== text) { readout.textContent = text; readout.classList.remove('year-pop'); void readout.offsetWidth; readout.classList.add('year-pop'); }
+          index.textContent = String(active + 1).padStart(2, '0') + ' / 05';
+        };
+        refreshHistoryProgress = update;
+        const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+        window.addEventListener('scroll', schedule, { passive: true });
+        window.addEventListener('resize', schedule);
+        update();
       }
 
       const counterObserver = new IntersectionObserver((entries, obs) => {
@@ -1362,6 +1407,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       renderServices();
       renderBriefing();
+      [1, 2, 3].forEach(n => document.querySelectorAll(`.step${n}-btn`).forEach(button => button.setAttribute('aria-pressed', String(button.dataset.val === wizardState[`step${n}`]))));
       initObservers();
       initTacticalCanvas();
     });
