@@ -50,3 +50,12 @@ body{background:#25252c}
 .site-footer .text-slate-500{color:#b3aaaf}
 @media(max-width:680px){.nav-language{gap:2px;padding:3px}.nav-language .language-icon{width:25px;height:30px}.nav-language .language-icon svg{width:16px;height:16px}.nav-language button{min-width:26px;padding:0 4px!important}.nav-wrap{gap:6px}.nav-actions{gap:5px}#contact .contact-form-card{border-radius:20px}.site-footer .footer-intro{padding-top:10px;padding-bottom:30px;margin-bottom:34px;align-items:start}.footer-cta{justify-content:space-between}.site-footer{padding-bottom:100px}}
 #contact button[type=submit]{color:#fff}
+/* Consistent line icons and the additional customer metric. */
+.service-card .service-icon-badge{display:grid;place-items:center;width:40px;height:40px;padding:0;background:linear-gradient(145deg,#ab263c,#d45160);border:1px solid #ffffff55;border-radius:12px;box-shadow:0 8px 24px #18090d70;backdrop-filter:blur(12px)}
+.service-icon{width:21px;height:21px;stroke-linecap:round;stroke-linejoin:round}
+.language-icon{box-shadow:inset 0 0 0 1px #ffffff10}
+.footer-contact-item{display:flex;align-items:flex-start;gap:10px}
+.footer-contact-item svg{width:17px;height:17px;flex:none;color:#f0a3af;margin-top:2px;stroke-linecap:round;stroke-linejoin:round}
+.footer-contact-item span{min-width:0;overflow-wrap:anywhere}
+@media(min-width:1024px){.metrics-bar{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.metrics-bar>.glass-panel{padding:20px}.metric-custom p:last-child{line-height:1.5}}
+@media(max-width:639px){.metric-custom{grid-column:1/-1}.metric-custom p:last-child{max-width:30ch;margin-left:auto;margin-right:auto}.service-card .service-icon-badge{width:38px;height:38px}}

@@ -183,7 +183,7 @@
       </div>
 
       <!-- ANIMATED KEY METRICS BAR -->
-      <div class="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      <div class="metrics-bar mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         <div class="glass-panel rounded-2xl p-6 text-center sm:text-left">
           <div class="font-tech font-bold text-3xl sm:text-4xl text-white flex items-baseline justify-center sm:justify-start gap-1">
             <span class="counter" data-target="22">0</span><span class="text-crimson-500">+</span>
@@ -214,6 +214,11 @@
           </div>
           <p class="text-sm font-semibold text-slate-200 mt-1" data-i18n="stat_4_title">Einsatzbereitschaft</p>
           <p class="text-xs text-slate-400 mt-0.5" data-i18n="stat_4_sub">365 Tage Notrufzentrale</p>
+        </div>
+        <div class="metric-custom glass-panel rounded-2xl p-6 text-center sm:text-left">
+          <div class="font-tech font-bold text-3xl sm:text-4xl text-white flex items-baseline justify-center sm:justify-start gap-1"><span class="counter" data-target="300">0</span><span class="text-crimson-500">+</span></div>
+          <p class="text-sm font-semibold text-slate-200 mt-1" data-i18n="stat_5_title">Zufriedene Kunden</p>
+          <p class="text-xs text-slate-400 mt-0.5" data-i18n="stat_5_sub">Im In- und Ausland schätzen unsere Kunden die Dienstleistungen der NSA.</p>
         </div>
       </div>
     </div>
@@ -737,8 +742,8 @@
         <div>
           <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4" data-i18n="footer_legal_title">Kontakt & Rechtliches</h4>
           <ul class="space-y-2.5 text-sm">
-            <li><a href="tel:+43810977688" class="text-white font-mono hover:text-crimson-400 transition">+43 (0) 810 977 688</a></li>
-            <li><a href="mailto:office@nsa-security.at" class="hover:text-white transition">office@nsa-security.at</a></li><li class="footer-addresses">Kärntner Straße 17/12 · 1010 Wien<br>Aredstraße 7 / Top 310 · 2544 Leobersdorf</li>
+            <li><a href="tel:+43810977688" class="footer-contact-item text-white font-mono hover:text-crimson-400 transition"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7.1 3.8 9.8 7l-1.5 2.3a14 14 0 0 0 6.4 6.4l2.3-1.5 3.2 2.7-.9 2.5c-.2.6-.8 1-1.5 1C9.8 20.1 3.9 14.2 3.6 6.2c0-.7.4-1.3 1-1.5l2.5-.9Z"/></svg><span>+43 (0) 810 977 688</span></a></li>
+            <li><a href="mailto:office@nsa-security.at" class="footer-contact-item hover:text-white transition"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>office@nsa-security.at</span></a></li><li class="footer-contact-item footer-addresses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 10c0 5-7 10-7 10s-7-5-7-10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></svg><span>Kärntner Straße 17/12 · 1010 Wien<br>Aredstraße 7 / Top 310 · 2544 Leobersdorf</span></li>
             <li class="pt-2 flex flex-wrap gap-3 text-xs">
               <button onclick="openLegalModal('impressum')" class="underline hover:text-white" data-i18n="leg_imp">Impressum</button>
               <button onclick="openLegalModal('datenschutz')" class="underline hover:text-white" data-i18n="leg_priv">Datenschutz</button>

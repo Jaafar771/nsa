@@ -423,6 +423,8 @@
         stat_3_sub: 'Beeidigte Dolmetscher:innen',
         stat_4_title: 'Einsatzbereitschaft',
         stat_4_sub: '365 Tage Notrufzentrale',
+        stat_5_title: 'Zufriedene Kunden',
+        stat_5_sub: 'Im In- und Ausland schätzen unsere Kunden die Dienstleistungen der NSA.',
         srv_badge: 'LEISTUNGS-PORTFOLIO',
         srv_title: 'Unsere 12 Sicherheits- & Ermittlungsservices',
         srv_subtitle: 'Von der 24h-Notrufzentrale über klassische Detekteiarbeit bis zur zertifizierten Datenträgervernichtung und kommunalen Sicherheitsdiensten – alles aus einer Hand.',
@@ -560,6 +562,8 @@
         stat_3_sub: 'Court-Sworn Interpreters',
         stat_4_title: 'Operational Readiness',
         stat_4_sub: '365 Days Control Center',
+        stat_5_title: 'Satisfied Clients',
+        stat_5_sub: 'Clients in Austria and abroad value NSA’s services.',
         srv_badge: 'SERVICE PORTFOLIO',
         srv_title: 'Our 12 Security & Investigation Services',
         srv_subtitle: 'From our 24/7 emergency control center and corporate detective investigations to certified data destruction and municipal services – comprehensive protection from a single source.',
@@ -668,20 +672,20 @@
     // Render all 12 Services (Grid or Matrix View)
     function serviceIcon(id) {
       const paths = [
-        '<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>',
-        '<path d="M4 21h16M6 21V5l6-3 6 3v16M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4"/>',
-        '<path d="M12 3 5 6v5c0 4.5 2.9 8.1 7 10 4.1-1.9 7-5.5 7-10V6l-7-3Z"/><path d="M9 12l2 2 4-4"/>',
-        '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4"/>',
-        '<path d="M5 8h14v11H5zM8 8V5h8v3M5 13h14"/>',
-        '<path d="M3 19h18M5 15l4-4 3 3 6-7M16 7h2v2"/>',
-        '<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M8 9h8M8 12h8M8 15h5"/>',
-        '<path d="M3 10l9-6 9 6M5 10v9m5-9v9m4-9v9m5-9v9M3 20h18"/>',
-        '<path d="M5 20V5h6a4 4 0 0 1 0 8H5"/>',
+        '<path d="M4 12a8 8 0 0 1 16 0v3a2 2 0 0 1-2 2h-2v-5h4M4 12v3a2 2 0 0 0 2 2h2v-5H4M18 17a4 4 0 0 1-4 3h-2"/>',
+        '<path d="M3 21h18M5 21V6l7-3 7 3v15M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4"/>',
+        '<path d="M12 3 5 6v5c0 4.5 2.9 8.1 7 10 4.1-1.9 7-5.5 7-10V6l-7-3Z"/><circle cx="12" cy="10" r="2"/><path d="M8.8 16c.5-1.5 1.6-2.3 3.2-2.3s2.7.8 3.2 2.3"/>',
+        '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4M8 10.5h5M10.5 8v5"/>',
+        '<rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 4v4m8-4v4M4 10h16M8 15h.01M12 15h.01M16 15h.01"/>',
+        '<path d="M7 3h8l3 3v5H7V3Zm8 0v3h3M5 13h14v4H5zM8 20v1m4-1v1m4-1v1"/>',
+        '<path d="m3 9 9-5 9 5H3Zm2 1v8m5-8v8m4-8v8m5-8v8M3 20h18"/>',
+        '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3"/>',
+        '<path d="M10 3 7 21M17 3l-3 18M4 12h16M4 9l-2 3 2 3M20 9l2 3-2 3"/>',
         '<path d="M4 5h9M8.5 3v2c0 4-1.5 6.5-4 8m2-5c1 2 3.5 4 6 5M14 20l3-8 3 8m-5-2h4"/>',
-        '<path d="M3 9l9-5 9 5-9 5-9-5Zm4 3v4c2.5 2.5 7.5 2.5 10 0v-4M21 9v6"/>',
-        '<path d="M12 12v5m-3-6 3-2 3 2-3 2-3-2ZM7 8 4 5m13 3 3-3M7 14l-3 3m13-3 3 3M3 5h3M18 5h3M3 17h3m12 0h3"/>'
+        '<path d="M4 20h16M6 17v-5m4 5V8m4 9v-3m4 3V5"/><path d="m5 9 4-3 4 3 6-5"/>',
+        '<path d="m3 9 9-5 9 5-9 5-9-5Zm4 3v4c2.5 2.5 7.5 2.5 10 0v-4M21 9v6"/>'
       ];
-      return '<svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">' + paths[id % paths.length] + '</svg>';
+      return '<svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths[id % paths.length] + '</svg>';
     }
     function renderServices() {
       const grid = document.getElementById('services-grid');
@@ -754,7 +758,7 @@
                 <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-obsidian-950/85 backdrop-blur border border-white/10 text-[10px] font-mono uppercase tracking-wider text-champagne-400">
                   ${srv.catLabel[currentLang]}
                 </span>
-                <span class="absolute top-3 right-3 px-2 py-1 rounded-lg bg-crimson-600 text-white text-[11px] font-mono font-bold shadow">
+                <span class="service-icon-badge absolute top-3 right-3 px-2 py-1 rounded-lg bg-crimson-600 text-white text-[11px] font-mono font-bold shadow">
                   ${serviceIcon(srv.id)}
                 </span>
               </div>
