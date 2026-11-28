@@ -18,11 +18,12 @@
   <link rel="stylesheet" href="redesign.css" />
   <link rel="stylesheet" href="identity-refresh.css" />
   <link rel="stylesheet" href="gradient-polish.css" />
+  <link rel="stylesheet" href="editorial.css" />
 </head>
 <body class="antialiased selection:bg-crimson-600 selection:text-white pb-16 sm:pb-0">
 
   <!-- TOP 24/7 EMERGENCY & PRESTIGE BAR -->
-  <div class="bg-obsidian-950 border-b border-white/10 text-xs text-slate-300 relative z-50">
+  <div class="utility-bar bg-obsidian-950 border-b border-white/10 text-xs text-slate-300 relative z-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-4 sm:gap-6">
         <a href="tel:+43810977688" class="flex items-center gap-2 hover:text-white transition-colors group">
@@ -62,127 +63,18 @@
     </div>
     <nav id="mobile-menu" class="nav-drawer hidden" aria-label="Mobile Navigation"><a href="#services" onclick="closeMobileMenu()" data-i18n="nav_services">Services (12)</a><a href="#assistant" onclick="closeMobileMenu()" data-i18n="nav_check">Sicherheits-Assistent</a><a href="#innovation" onclick="closeMobileMenu()" data-i18n="nav_tech">DJI Matrice 4T</a><a href="#about" onclick="closeMobileMenu()" data-i18n="nav_about">Historie &amp; ISO</a><a href="#contact" onclick="closeMobileMenu()" data-i18n="nav_contact">Kontakt</a><div class="mobile-languages"><button class="lang-btn-mobile-de" onclick="setLanguage('de')">DE</button><button class="lang-btn-mobile-en" onclick="setLanguage('en')">EN</button></div><a href="tel:+43810977688" class="mobile-call">+43 (0) 810 977 688</a></nav>
   </header>
-  <!-- CINEMATIC FULL-BLEED PHOTOGRAPHIC HERO + INTERACTIVE CANVAS -->
-  <section id="home" class="relative min-h-[92vh] flex items-center overflow-hidden border-b border-white/10">
-    <!-- Dramatic Vienna Night Skyline & Security Operations Photography -->
-    <div class="absolute inset-0 z-0">
-      <img
-        src="https://images.unsplash.com/photo-1516550893923-42d28e5677af?auto=format&fit=crop&w=2100&q=85"
-        onerror="this.src='https://placehold.co/1920x1080/060709/DC2626?text=NSA+Security+Vienna'"
-        alt="Vienna Night Skyline Security Operations"
-        class="w-full h-full object-cover object-center scale-105 opacity-35"
-      />
-      <div class="absolute inset-0 bg-gradient-to-r from-obsidian-950 via-obsidian-950/90 to-obsidian-950/55"></div>
-      <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-transparent to-obsidian-950/75"></div>
-      <div class="absolute inset-0 tactical-grid"></div>
-    </div>
-
-    <!-- Interactive Mouse-Reactive Tactical Radar & Node Canvas -->
-    <canvas id="tacticalCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
-
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 w-full">
-      <div class="grid lg:grid-cols-12 gap-12 items-center">
-        <!-- Left Content Column -->
-        <div class="lg:col-span-7 space-y-7">
-          <div class="inline-flex flex-wrap items-center gap-2.5 px-4 py-1.5 rounded-full bg-obsidian-900/90 border border-champagne-500/40 text-xs font-mono tracking-wider text-champagne-400 shadow-lg">
-            <span class="w-2 h-2 rounded-full bg-crimson-500 animate-ping"></span>
-            <span data-i18n="hero_badge">SEIT 2004 • ÖSTERREICHS GRÖSSTE DETEKTEI & SICHERHEITSAGENTUR</span>
-          </div>
-
-          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-white leading-[1.08]" data-i18n="hero_title">
-            Sicherheit beginnt mit Vertrauen.
-          </h1>
-
-          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl" data-i18n="hero_subtitle">
-            Schnelle, diskrete und unbürokratische Sicherheitslösungen – rund um die Uhr, österreichweit und international. Mit über 22 Jahren Erfahrung und Polizei- & Kriminaldienst-Expertise schützen wir, was Ihnen wichtig ist.
-          </p>
-
-          <!-- Primary & Secondary CTAs -->
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
-            <a href="#contact" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-crimson-600 hover:bg-crimson-500 text-white font-semibold text-base shadow-xl shadow-crimson-600/30 transition-all hover:scale-[1.02]">
-              <span data-i18n="hero_cta_primary">Diskrete Beratung anfordern</span>
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-            </a>
-            <a href="#assistant" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-obsidian-900/90 hover:bg-obsidian-800 border border-champagne-500/35 text-champagne-400 hover:text-white font-semibold text-base transition-all">
-              <span data-i18n="hero_cta_secondary">3-Stufen Sicherheits-Assistent</span>
-            </a>
-          </div>
-
-          <!-- Authority & Certification Badges -->
-          <div class="pt-3 flex flex-wrap items-center gap-6 text-xs text-slate-300 font-medium">
-            <div class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-champagne-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-              <span data-i18n="hero_trust_1">Leitbetriebe Austria</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-champagne-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-              <span data-i18n="hero_trust_2">Quality Austria ISO-Zertifiziert</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-crimson-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-              <span data-i18n="hero_trust_3">ÖNORM S 2109-4</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Visual Command & Live Control Center Card -->
-        <div class="lg:col-span-5">
-          <div class="glass-panel rounded-2xl overflow-hidden shadow-2xl border border-white/15 animate-float">
-            <div class="relative h-44 overflow-hidden">
-              <img
-                src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80"
-                onerror="this.src='https://placehold.co/800x400/0D1015/DC2626?text=24%2F7+Control+Center'"
-                alt="NSA 24h Notrufzentrale Monitoring"
-                class="w-full h-full object-cover"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-obsidian-850 via-obsidian-950/40 to-transparent"></div>
-              <div class="absolute top-3 right-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-obsidian-950/90 border border-emerald-500/40 text-emerald-400 text-xs font-mono">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                <span>24/7 ONLINE</span>
-              </div>
-              <div class="absolute bottom-3 left-5">
-                <p class="text-[11px] font-mono uppercase tracking-widest text-champagne-400" data-i18n="hud_label">EINSATZLEITUNG ÖSTERREICH</p>
-                <h2 class="font-display font-bold text-lg text-white" data-i18n="hud_title">NSA Command & Control</h2>
-              </div>
-            </div>
-
-            <div class="p-6 space-y-5">
-              <!-- Locations Mini Grid -->
-              <div class="grid grid-cols-2 gap-3">
-                <div class="bg-obsidian-950/90 border border-white/10 rounded-xl p-3.5">
-                  <span class="text-[11px] text-slate-400 block" data-i18n="hud_loc1">Zentrale Wien</span>
-                  <span class="font-mono text-xs font-semibold text-white mt-0.5 block">Kärntner Str. 17/12</span>
-                  <span class="text-[11px] text-emerald-400 mt-1 block">● A-1010 Wien</span>
-                </div>
-                <div class="bg-obsidian-950/90 border border-white/10 rounded-xl p-3.5">
-                  <span class="text-[11px] text-slate-400 block" data-i18n="hud_loc2">Einsatzzentrum NÖ</span>
-                  <span class="font-mono text-xs font-semibold text-white mt-0.5 block">Aredstraße 7/Top 310</span>
-                  <span class="text-[11px] text-emerald-400 mt-1 block">● A-2544 Leobersdorf</span>
-                </div>
-              </div>
-
-              <!-- Quick Service Jump List -->
-              <div class="space-y-2">
-                <p class="text-[11px] font-mono uppercase tracking-wider text-slate-400" data-i18n="hud_quick">DIREKTZUGRIFF EINSATZBEREICHE</p>
-                <button onclick="openServiceModal(0)" class="w-full flex items-center justify-between p-3 rounded-xl bg-white/[0.04] hover:bg-crimson-600/20 border border-white/10 hover:border-crimson-500/40 transition text-left group">
-                  <span class="text-xs sm:text-sm font-medium text-slate-200 group-hover:text-white" data-i18n="hud_q1">24h-Notrufzentrale & Alarmbetreuung</span>
-                  <span class="text-xs font-mono text-crimson-400 group-hover:translate-x-1 transition-transform">→</span>
-                </button>
-                <button onclick="openServiceModal(3)" class="w-full flex items-center justify-between p-3 rounded-xl bg-white/[0.04] hover:bg-crimson-600/20 border border-white/10 hover:border-crimson-500/40 transition text-left group">
-                  <span class="text-xs sm:text-sm font-medium text-slate-200 group-hover:text-white" data-i18n="hud_q2">Detektei & Wirtschaftsermittlungen</span>
-                  <span class="text-xs font-mono text-crimson-400 group-hover:translate-x-1 transition-transform">→</span>
-                </button>
-                <button onclick="openServiceModal(1)" class="w-full flex items-center justify-between p-3 rounded-xl bg-white/[0.04] hover:bg-crimson-600/20 border border-white/10 hover:border-crimson-500/40 transition text-left group">
-                  <span class="text-xs sm:text-sm font-medium text-slate-200 group-hover:text-white" data-i18n="hud_q3">Objektschutz, Werkschutz & Drohnen</span>
-                  <span class="text-xs font-mono text-crimson-400 group-hover:translate-x-1 transition-transform">→</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
+  <section id="home" class="editorial-hero">
+    <div class="hero-shell">
+      <div class="hero-copy">
+        <div class="hero-eyebrow"><span class="hero-eyebrow-line"></span><span data-i18n="new_hero_eyebrow">SICHERHEIT & ERMITTLUNG · SEIT 2004</span></div>
+        <h1 data-i18n="new_hero_title">Sicherheit, die<br>weiterdenkt.</h1>
+        <p class="hero-description" data-i18n="new_hero_description">Für Menschen, Unternehmen und das, was ihnen wichtig ist. Mit Erfahrung, Diskretion und einem klaren Blick für jede Situation.</p>
+        <div class="hero-links"><a class="hero-primary" href="#services"><span data-i18n="new_hero_services">Unsere Leistungen</span><span aria-hidden="true">↗</span></a><a class="hero-secondary" href="#contact"><span data-i18n="new_hero_contact">Kontakt aufnehmen</span><span aria-hidden="true">→</span></a></div>
+        <div class="hero-caption"><span>NSA / 2004</span><span data-i18n="new_hero_caption">ÖSTERREICHWEIT & INTERNATIONAL</span></div>
       </div>
-
-      <!-- ANIMATED KEY METRICS BAR -->
+      <div class="hero-visual"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1500&q=85" alt="Moderne Architektur als Symbol für Objektschutz"/><canvas id="tacticalCanvas" aria-hidden="true"></canvas><div class="hero-visual-shade"></div><div class="hero-visual-text"><span data-i18n="new_hero_image_label">VERANTWORTUNG SEIT 2004</span><strong data-i18n="new_hero_image_title">Sicherheit ist<br>Vertrauenssache.</strong></div><div class="hero-availability"><span class="availability-dot"></span><span><b>24 / 7</b><small data-i18n="new_hero_availability">Für Sie erreichbar</small></span><a href="tel:+43810977688" aria-label="24/7 Notruf anrufen">↗</a></div></div>
+    </div>
+    <div class="hero-bottom"><div class="hero-bottom-intro"><span data-i18n="new_metrics_label">NSA IN ZAHLEN</span><span aria-hidden="true">↘</span></div>      <!-- ANIMATED KEY METRICS BAR -->
       <div class="metrics-bar mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         <div class="glass-panel rounded-2xl p-6 text-center sm:text-left">
           <div class="font-tech font-bold text-3xl sm:text-4xl text-white flex items-baseline justify-center sm:justify-start gap-1">
@@ -220,9 +112,9 @@
           <p class="text-sm font-semibold text-slate-200 mt-1" data-i18n="stat_5_title">Zufriedene Kunden</p>
           <p class="text-xs text-slate-400 mt-0.5" data-i18n="stat_5_sub">Im In- und Ausland schätzen unsere Kunden die Dienstleistungen der NSA.</p>
         </div>
-      </div>
-    </div>
+      </div></div>
   </section>
+  <section class="operations-band" aria-label="Einsatzbereiche"><div class="operations-inner"><div><p data-i18n="hud_label">EINSATZLEITUNG ÖSTERREICH</p><h2 data-i18n="hud_title">NSA Command & Control</h2><span data-i18n="new_operations_places">Wien & Leobersdorf · Für Sie im Einsatz</span></div><div class="operations-links"><button onclick="openServiceModal(0)"><span data-i18n="hud_q1">24h-Notrufzentrale & Alarmbetreuung</span><span aria-hidden="true">↗</span></button><button onclick="openServiceModal(3)"><span data-i18n="hud_q2">Detektei & Wirtschaftsermittlungen</span><span aria-hidden="true">↗</span></button><button onclick="openServiceModal(1)"><span data-i18n="hud_q3">Objektschutz, Werkschutz & Drohnen</span><span aria-hidden="true">↗</span></button></div></div></section>
 
   <!-- ALL 12 PHOTOGRAPHIC SERVICES SECTION WITH FILTER, SEARCH & VIEW TOGGLE -->
   <section id="services" class="py-20 sm:py-28 bg-obsidian-850 relative">
@@ -761,7 +653,7 @@
   </footer>
 
   <!-- MOBILE FLOATING QUICK-CALL EMERGENCY BAR -->
-  <div class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-obsidian-950/95 backdrop-blur-xl border-t border-white/15 px-4 py-2.5 flex items-center justify-between gap-3 shadow-2xl">
+  <div class="mobile-quickbar sm:hidden fixed bottom-0 inset-x-0 z-40 bg-obsidian-950/95 backdrop-blur-xl border-t border-white/15 px-4 py-2.5 flex items-center justify-between gap-3 shadow-2xl">
     <a href="tel:+43810977688" class="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-crimson-600 text-white font-mono font-bold text-xs shadow-lg shadow-crimson-600/30">
       <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
       <span data-i18n="mob_call">24/7 Notruf wählen</span>
