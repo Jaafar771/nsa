@@ -59,11 +59,11 @@
     <div class="nav-wrap">
       <a href="#home" class="nav-brand" aria-label="NSA Security – Startseite"><img src="assets/logo.png" alt="NSA Security"><span><strong>NSA SECURITY</strong><small>NATIONAL SECURITY AUSTRIA</small></span></a>
       <nav class="nav-desktop" aria-label="Hauptnavigation">
-        <a href="#services" data-i18n="nav_services">Services (12)</a><a href="#assistant" data-i18n="nav_check">Sicherheits-Assistent</a><a href="#innovation" data-i18n="nav_tech">DJI Matrice 4T</a><a href="#about" data-i18n="nav_about">Historie &amp; ISO</a><a href="#contact" data-i18n="nav_contact">Kontakt</a>
+        <a href="#services" data-i18n="nav_services">Leistungen</a><a href="#assistant" data-i18n="nav_check">Sicherheits-Assistent</a><a href="#innovation" data-i18n="nav_tech">DJI Matrice 4T</a><a href="#about" data-i18n="nav_about">Historie &amp; ISO</a>
       </nav>
       <div class="nav-actions"><div class="nav-language" role="group" aria-label="Sprache wählen / Choose language"><span class="language-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 4 6 4 9s-1 6-4 9c-3-3-4-6-4-9s1-6 4-9Z"/></svg></span><button id="lang-de" onclick="setLanguage('de')" aria-label="Deutsch">DE</button><button id="lang-en" onclick="setLanguage('en')" aria-label="English">EN</button></div><a href="#contact" class="nav-contact" data-i18n="nav_cta">24/7 Beratung</a><button id="mobile-menu-btn" class="nav-menu-button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-menu"><svg id="menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg id="menu-icon-close" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     </div>
-    <nav id="mobile-menu" class="nav-drawer hidden" aria-label="Mobile Navigation"><a href="#services" onclick="closeMobileMenu()" data-i18n="nav_services">Services (12)</a><a href="#assistant" onclick="closeMobileMenu()" data-i18n="nav_check">Sicherheits-Assistent</a><a href="#innovation" onclick="closeMobileMenu()" data-i18n="nav_tech">DJI Matrice 4T</a><a href="#about" onclick="closeMobileMenu()" data-i18n="nav_about">Historie &amp; ISO</a><a href="#contact" onclick="closeMobileMenu()" data-i18n="nav_contact">Kontakt</a><div class="mobile-languages"><button class="lang-btn-mobile-de" onclick="setLanguage('de')">DE</button><button class="lang-btn-mobile-en" onclick="setLanguage('en')">EN</button></div><a href="tel:+43810977688" class="mobile-call">+43 (0) 810 977 688</a></nav>
+    <nav id="mobile-menu" class="nav-drawer hidden" aria-label="Mobile Navigation"><a href="#services" onclick="closeMobileMenu()" data-i18n="nav_services">Leistungen</a><a href="#assistant" onclick="closeMobileMenu()" data-i18n="nav_check">Sicherheits-Assistent</a><a href="#innovation" onclick="closeMobileMenu()" data-i18n="nav_tech">DJI Matrice 4T</a><a href="#about" onclick="closeMobileMenu()" data-i18n="nav_about">Historie &amp; ISO</a><div class="mobile-languages"><button class="lang-btn-mobile-de" onclick="setLanguage('de')">DE</button><button class="lang-btn-mobile-en" onclick="setLanguage('en')">EN</button></div><a href="tel:+43810977688" class="mobile-call">+43 (0) 810 977 688</a></nav>
   </header>
   <section id="home" class="editorial-hero">
     <div class="hero-stage"><img class="hero-background" src="assets/vienna-skyline.jpg" alt="Wiener Skyline an der Alten Donau"/><div class="hero-overlay"></div><canvas id="tacticalCanvas" aria-hidden="true"></canvas><div class="hero-container"><div class="hero-kicker"><span class="hero-mark"></span><span data-i18n="studio_hero_kicker">NATIONAL SECURITY AUSTRIA</span></div><h1 data-i18n="studio_hero_title">Sicherheit.
@@ -130,7 +130,7 @@ Mit Verantwortung.</h1><p data-i18n="studio_hero_copy">Für Menschen, Unternehme
       <div class="mt-10 flex flex-col xl:flex-row items-center justify-between gap-4 reveal">
         <div class="flex flex-wrap items-center justify-center gap-2" id="service-filters">
           <button onclick="filterServices('all')" data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-crimson-600 text-white shadow-lg shadow-crimson-600/20 transition-all" data-i18n="cat_all">
-            Alle Services (12)
+            Alle Leistungen
           </button>
           <button onclick="filterServices('guarding')" data-filter="guarding" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-obsidian-800 text-slate-300 hover:text-white border border-white/10 transition-all" data-i18n="cat_guarding">
             Bewachung & Schutz
@@ -616,7 +616,7 @@ Mit Verantwortung.</h1><p data-i18n="studio_hero_copy">Für Menschen, Unternehme
         <div>
           <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4" data-i18n="footer_nav_title">Unternehmen</h4>
           <ul class="space-y-2.5 text-sm">
-            <li><a href="#services" class="hover:text-white transition" data-i18n="nav_services">Alle 12 Services</a></li>
+            <li><a href="#services" class="hover:text-white transition" data-i18n="nav_services">Leistungen</a></li>
             <li><a href="#assistant" class="hover:text-white transition" data-i18n="nav_check">Sicherheits-Assistent</a></li>
             <li><a href="#innovation" class="hover:text-white transition" data-i18n="nav_tech">DJI Matrice 4T Command</a></li>
             <li><a href="#about" class="hover:text-white transition" data-i18n="nav_about">Historie & ISO</a></li>
@@ -706,6 +706,18 @@ Mit Verantwortung.</h1><p data-i18n="studio_hero_copy">Für Menschen, Unternehme
       <h3 id="legal-title" class="font-display font-bold text-2xl text-white"></h3>
       <div id="legal-body" class="mt-4 text-sm text-slate-300 space-y-3 leading-relaxed"></div>
     </div>
+  </div>
+
+  <!-- Floating contact shortcuts and return to top -->
+  <div class="quick-tools">
+    <div id="quick-contact-panel" class="quick-contact-panel" hidden>
+      <div class="quick-contact-heading"><div><span data-i18n="quick_kicker">NSA SECURITY</span><h2 data-i18n="quick_title">Wie können wir helfen?</h2></div><button id="quick-contact-close" type="button" aria-label="Schließen / Close">×</button></div>
+      <p data-i18n="quick_description">Wählen Sie den passenden Weg, um uns zu erreichen.</p>
+      <a href="tel:+43810977688"><span><small data-i18n="quick_phone">24/7 telefonisch</small><strong>+43 (0) 810 977 688</strong></span><span aria-hidden="true">↗</span></a>
+      <a href="mailto:office@nsa-security.at"><span><small data-i18n="quick_email">E-Mail schreiben</small><strong>office@nsa-security.at</strong></span><span aria-hidden="true">↗</span></a>
+      <a href="#contact" id="quick-contact-form"><span><small data-i18n="quick_form_label">Ihre Anfrage</small><strong data-i18n="quick_form">Zum Kontaktformular</strong></span><span aria-hidden="true">→</span></a>
+    </div>
+    <div class="quick-tools-buttons"><button id="back-to-top" type="button" hidden aria-label="Nach oben / Back to top" title="Nach oben / Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><button id="quick-contact-toggle" type="button" aria-expanded="false" aria-controls="quick-contact-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H8l-4 2v-4a7.5 7.5 0 1 1 16-5.5Z"/><path d="M8 10h8M8 13h5"/></svg><span data-i18n="quick_button">Kontakt</span></button></div>
   </div>
 
   <!-- JAVASCRIPT ENGINE -->
