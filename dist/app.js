@@ -435,6 +435,14 @@
         hud_q1: '24h-Notrufzentrale & Alarmbetreuung',
         hud_q2: 'Detektei & Wirtschaftsermittlungen',
         hud_q3: 'Objektschutz, Werkschutz & Drohnen',
+        quick_kicker: 'NSA SECURITY',
+        quick_title: 'Wie können wir helfen?',
+        quick_description: 'Wählen Sie den passenden Weg, um uns zu erreichen.',
+        quick_phone: '24/7 telefonisch',
+        quick_email: 'E-Mail schreiben',
+        quick_form_label: 'Ihre Anfrage',
+        quick_form: 'Zum Kontaktformular',
+        quick_button: 'Kontakt',
         ops_intro: 'Zwei Standorte. Ein direkter Draht zu Ihrer Sicherheit.',
         ops_available: '24/7 für Sie erreichbar',
         ops_services: 'DIREKT ZU UNSEREN EINSATZBEREICHEN',
@@ -603,6 +611,14 @@
         hud_q1: '24/7 Emergency Control Center & Alarm Response',
         hud_q2: 'Private Detective & Corporate Investigation',
         hud_q3: 'Property Protection, Industrial & Drone Security',
+        quick_kicker: 'NSA SECURITY',
+        quick_title: 'How can we help?',
+        quick_description: 'Choose how you would like to reach us.',
+        quick_phone: 'Call us 24/7',
+        quick_email: 'Send an email',
+        quick_form_label: 'Your inquiry',
+        quick_form: 'Go to contact form',
+        quick_button: 'Contact',
         ops_intro: 'Two locations. A direct line to your security.',
         ops_available: 'Here for you 24/7',
         ops_services: 'EXPLORE OUR KEY SERVICES',
@@ -1405,6 +1421,14 @@
 
     function initQuickTools() {
       const topButton = document.getElementById('back-to-top');
+      const toggle = document.getElementById('quick-contact-toggle');
+      const panel = document.getElementById('quick-contact-panel');
+      const close = () => { panel.hidden = true; toggle.setAttribute('aria-expanded', 'false'); };
+      toggle.addEventListener('click', () => { const opening = panel.hidden; panel.hidden = !opening; toggle.setAttribute('aria-expanded', String(opening)); });
+      document.getElementById('quick-contact-close').addEventListener('click', close);
+      document.getElementById('quick-contact-form').addEventListener('click', close);
+      document.addEventListener('click', event => { if (!event.target.closest('.quick-tools')) close(); });
+      document.addEventListener('keydown', event => { if (event.key === 'Escape') close(); });
       const updateTop = () => { topButton.hidden = window.scrollY < 450; };
       topButton.addEventListener('click', () => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
       window.addEventListener('scroll', updateTop, { passive: true });

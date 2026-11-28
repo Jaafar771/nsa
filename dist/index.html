@@ -722,7 +722,17 @@ Mit Verantwortung.</h1><p data-i18n="studio_hero_copy">Für Menschen, Unternehme
     </div>
   </div>
 
-  <div class="quick-tools"><button id="back-to-top" type="button" hidden aria-label="Nach oben / Back to top" title="Nach oben / Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
+  <!-- Floating contact shortcuts and return to top -->
+  <div class="quick-tools">
+    <div id="quick-contact-panel" class="quick-contact-panel" hidden>
+      <div class="quick-contact-heading"><div><span data-i18n="quick_kicker">NSA SECURITY</span><h2 data-i18n="quick_title">Wie können wir helfen?</h2></div><button id="quick-contact-close" type="button" aria-label="Schließen / Close">×</button></div>
+      <p data-i18n="quick_description">Wählen Sie den passenden Weg, um uns zu erreichen.</p>
+      <a href="tel:+43810977688"><span><small data-i18n="quick_phone">24/7 telefonisch</small><strong>+43 (0) 810 977 688</strong></span><span aria-hidden="true">↗</span></a>
+      <a href="mailto:office@nsa-security.at"><span><small data-i18n="quick_email">E-Mail schreiben</small><strong>office@nsa-security.at</strong></span><span aria-hidden="true">↗</span></a>
+      <a href="#contact" id="quick-contact-form"><span><small data-i18n="quick_form_label">Ihre Anfrage</small><strong data-i18n="quick_form">Zum Kontaktformular</strong></span><span aria-hidden="true">→</span></a>
+    </div>
+    <div class="quick-tools-buttons"><button id="back-to-top" type="button" hidden aria-label="Nach oben / Back to top" title="Nach oben / Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><button id="quick-contact-toggle" type="button" aria-expanded="false" aria-controls="quick-contact-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H8l-4 2v-4a7.5 7.5 0 1 1 16-5.5Z"/><path d="M8 10h8M8 13h5"/></svg><span data-i18n="quick_button">Kontakt</span></button></div>
+  </div>
 
   <!-- JAVASCRIPT ENGINE -->
   <script src="app.js" defer></script>
