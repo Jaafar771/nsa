@@ -16,6 +16,7 @@
 
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="redesign.css" />
+  <link rel="stylesheet" href="identity-refresh.css" />
 </head>
 <body class="antialiased selection:bg-crimson-600 selection:text-white pb-16 sm:pb-0">
 
@@ -472,171 +473,15 @@
     </div>
   </section>
 
-  <!-- HERITAGE, PHOTOGRAPHIC COLLAGE, QUALITY BARS & INTERACTIVE TIMELINE -->
-  <section id="about" class="py-20 sm:py-28 bg-obsidian-950">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid lg:grid-cols-12 gap-12 items-center">
-        <!-- Left Photographic Collage -->
-        <div class="lg:col-span-6 reveal">
-          <div class="grid grid-cols-12 gap-4">
-            <div class="col-span-7 space-y-4">
-              <div class="relative rounded-2xl overflow-hidden border border-white/10 h-64 sm:h-72 shadow-xl">
-                <img
-                  src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=900&q=80"
-                  onerror="this.src='https://placehold.co/600x500/0D1015/FFFFFF?text=Leitbetriebe+Austria'"
-                  alt="NSA Security Executive Consulting"
-                  class="w-full h-full object-cover"
-                />
-                <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/85 via-transparent to-transparent"></div>
-                <div class="absolute bottom-3 left-3 right-3 text-xs font-medium text-white">
-                  <span class="text-champagne-400 font-mono block text-[10px]">AUSZEICHNUNG</span>
-                  Leitbetriebe Austria
-                </div>
-              </div>
-              <div class="p-5 rounded-2xl bg-gradient-to-br from-crimson-600 to-crimson-700 text-white shadow-xl shadow-crimson-600/20 border border-champagne-500/30">
-                <div class="font-tech font-bold text-3xl">11.02.2004</div>
-                <p class="text-xs sm:text-sm text-white/95 mt-1" data-i18n="collage_badge">
-                  Gründung der NSA Bewachungs-Detektei GmbH durch Wolfgang Höfer – heute Österreichs größte Detektei.
-                </p>
-              </div>
-            </div>
-
-            <div class="col-span-5 space-y-4 pt-6">
-              <div class="relative rounded-2xl overflow-hidden border border-white/10 h-52 shadow-xl">
-                <img
-                  src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80"
-                  onerror="this.src='https://placehold.co/500x450/0D1015/FFFFFF?text=Quality+Austria+ISO'"
-                  alt="Quality Austria ISO Standard"
-                  class="w-full h-full object-cover"
-                />
-                <div class="absolute inset-0 bg-obsidian-950/30"></div>
-                <div class="absolute bottom-2.5 left-3 text-[11px] font-mono text-champagne-400">ISO CERTIFIED</div>
-              </div>
-              <div class="relative rounded-2xl overflow-hidden border border-white/10 h-44 shadow-xl">
-                <img
-                  src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80"
-                  onerror="this.src='https://placehold.co/500x400/0D1015/FFFFFF?text=Wien+Headquarters'"
-                  alt="Wien Kärntner Straße Standort"
-                  class="w-full h-full object-cover"
-                />
-                <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/85 via-transparent to-transparent"></div>
-                <div class="absolute bottom-2.5 left-3 text-[11px] font-mono text-white">1010 WIEN • NÖ</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Story & Animated Quality Bars -->
-        <div class="lg:col-span-6 space-y-6 reveal">
-          <span class="inline-block px-3.5 py-1 rounded-full bg-champagne-500/15 border border-champagne-500/35 text-champagne-400 text-xs font-mono uppercase tracking-widest" data-i18n="about_badge">
-            UNSER ANSPRUCH
-          </span>
-          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight" data-i18n="about_title">
-            Unser Anspruch: Nahe an der Perfektion.
-          </h2>
-          <p class="text-slate-300 text-base leading-relaxed" data-i18n="about_p1">
-            Als österreichisches Traditionsunternehmen stehen wir für kompromisslose Qualität, absolute Diskretion und nachhaltige Sicherheitslösungen. Viele unserer Mitarbeiterinnen und Mitarbeiter verfügen über langjährige Erfahrung im Polizei- und Kriminaldienst.
-          </p>
-          <p class="text-slate-400 text-sm sm:text-base leading-relaxed" data-i18n="about_p2">
-            Unser Leitsatz lautet: <strong class="text-white">Prävention vor Reaktion.</strong> Durch vorausschauende Risikoanalysen, moderne Sicherheitstechnik und hochqualifiziertes Personal verhindern wir Gefahren, bevor Schäden entstehen.
-          </p>
-
-          <!-- Animated Quality Progress Bars -->
-          <div class="glass-panel rounded-2xl p-6 space-y-4" id="skills-container">
-            <div class="space-y-1.5">
-              <div class="flex justify-between text-xs sm:text-sm font-medium">
-                <span class="text-slate-200" data-i18n="bar_1">Verlässlichkeit & Professionalität</span>
-                <span class="font-mono text-champagne-400 font-bold">100%</span>
-              </div>
-              <div class="h-2 w-full bg-obsidian-950 rounded-full overflow-hidden">
-                <div class="skill-fill h-full bg-gradient-to-r from-crimson-700 via-crimson-500 to-champagne-500 rounded-full" data-width="100%"></div>
-              </div>
-            </div>
-
-            <div class="space-y-1.5">
-              <div class="flex justify-between text-xs sm:text-sm font-medium">
-                <span class="text-slate-200" data-i18n="bar_2">Diskretion & Vertrauen</span>
-                <span class="font-mono text-crimson-400 font-bold">98%</span>
-              </div>
-              <div class="h-2 w-full bg-obsidian-950 rounded-full overflow-hidden">
-                <div class="skill-fill h-full bg-gradient-to-r from-crimson-700 to-crimson-500 rounded-full" data-width="98%"></div>
-              </div>
-            </div>
-
-            <div class="space-y-1.5">
-              <div class="flex justify-between text-xs sm:text-sm font-medium">
-                <span class="text-slate-200" data-i18n="bar_3">Flexibilität & Reaktionsgeschwindigkeit</span>
-                <span class="font-mono text-crimson-400 font-bold">95%</span>
-              </div>
-              <div class="h-2 w-full bg-obsidian-950 rounded-full overflow-hidden">
-                <div class="skill-fill h-full bg-gradient-to-r from-crimson-700 to-crimson-500 rounded-full" data-width="95%"></div>
-              </div>
-            </div>
-
-            <div class="space-y-1.5">
-              <div class="flex justify-between text-xs sm:text-sm font-medium">
-                <span class="text-slate-200" data-i18n="bar_4">Kundennähe & individuelle Lösungen</span>
-                <span class="font-mono text-crimson-400 font-bold">92%</span>
-              </div>
-              <div class="h-2 w-full bg-obsidian-950 rounded-full overflow-hidden">
-                <div class="skill-fill h-full bg-gradient-to-r from-crimson-700 to-crimson-500 rounded-full" data-width="92%"></div>
-              </div>
-            </div>
-          </div>
-        </div>
+  <!-- COMPANY STORY AND MILESTONES -->
+  <section id="about" class="story-section">
+    <div class="story-wrap">
+      <div class="story-intro">
+        <div class="story-image"><img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1100&q=85" alt="Symbolbild einer geschäftlichen Zusammenarbeit" loading="lazy"><div class="story-image-label"><span>NSA SECURITY</span><strong data-i18n="history_since">SEIT 2004</strong></div></div>
+        <div class="story-copy"><p class="story-eyebrow" data-i18n="about_badge">UNSER ANSPRUCH</p><h2 data-i18n="about_title">Unser Anspruch: Nahe an der Perfektion.</h2><p class="story-lead" data-i18n="about_p1">Als österreichisches Traditionsunternehmen stehen wir für kompromisslose Qualität, absolute Diskretion und nachhaltige Sicherheitslösungen. Viele unserer Mitarbeiterinnen und Mitarbeiter verfügen über langjährige Erfahrung im Polizei- und Kriminaldienst.</p><p data-i18n="about_p2">Unser Leitsatz lautet: Prävention vor Reaktion. Durch vorausschauende Risikoanalysen, moderne Sicherheitstechnik und hochqualifiziertes Personal verhindern wir Gefahren, bevor Schäden entstehen.</p><div class="story-founded"><span>11.02.2004</span><p data-i18n="collage_badge">Gründung der NSA Bewachungs-Detektei GmbH durch Wolfgang Höfer – heute Österreichs größte Detektei.</p></div></div>
       </div>
-
-      <!-- COMPLETE 5-MILESTONE HERITAGE TIMELINE -->
-      <div class="mt-20 pt-16 border-t border-white/10 reveal">
-        <div class="text-center max-w-2xl mx-auto mb-10">
-          <span class="text-xs font-mono uppercase tracking-widest text-champagne-400" data-i18n="hist_badge">UNTERNEHMENSHISTORIE SEIT 2004</span>
-          <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-2" data-i18n="hist_title">
-            Wir sind Österreichs größte Detektei
-          </h3>
-        </div>
-
-        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          <div class="glass-panel rounded-2xl p-5 border-t-2 border-t-crimson-600">
-            <span class="font-mono text-[11px] font-bold text-crimson-400">11.02.2004 • WR. NEUSTADT</span>
-            <h4 class="font-display font-bold text-base text-white mt-2" data-i18n="m1_title">Gründung durch Wolfgang Höfer</h4>
-            <p class="text-xs text-slate-400 mt-2 leading-relaxed" data-i18n="m1_desc">
-              Gründung der NSA Bewachungs-Detektei GmbH in Wiener Neustadt zur Vereinigung höchster Ermittlungs- und Sicherheitsstandards.
-            </p>
-          </div>
-
-          <div class="glass-panel rounded-2xl p-5 border-t-2 border-t-champagne-500">
-            <span class="font-mono text-[11px] font-bold text-champagne-400">2010 • BAD VÖSLAU</span>
-            <h4 class="font-display font-bold text-base text-white mt-2" data-i18n="m2_title">Leitbetriebe Austria</h4>
-            <p class="text-xs text-slate-400 mt-2 leading-relaxed" data-i18n="m2_desc">
-              Aufnahme in den Kreis der Leitbetriebe Austria – feierliche Zertifikatsübergabe durch Außenminister Dr. Michael Spindelegger.
-            </p>
-          </div>
-
-          <div class="glass-panel rounded-2xl p-5 border-t-2 border-t-crimson-600">
-            <span class="font-mono text-[11px] font-bold text-crimson-400">2016 • WELTWEIT</span>
-            <h4 class="font-display font-bold text-base text-white mt-2" data-i18n="m3_title">Internationale Expansion</h4>
-            <p class="text-xs text-slate-400 mt-2 leading-relaxed" data-i18n="m3_desc">
-              Ausweitung der Ermittlungs-, Begleit- und Personenschutz-Operationen auf internationale Einsätze.
-            </p>
-          </div>
-
-          <div class="glass-panel rounded-2xl p-5 border-t-2 border-t-champagne-500">
-            <span class="font-mono text-[11px] font-bold text-champagne-400">2017 • WIEN</span>
-            <h4 class="font-display font-bold text-base text-white mt-2" data-i18n="m4_title">Quality Austria ISO</h4>
-            <p class="text-xs text-slate-400 mt-2 leading-relaxed" data-i18n="m4_desc">
-              Erfolgreiche ISO-Zertifizierung durch Quality Austria in Wien als Bestätigung höchster Prozessqualität.
-            </p>
-          </div>
-
-          <div class="glass-panel rounded-2xl p-5 border-t-2 border-t-emerald-500">
-            <span class="font-mono text-[11px] font-bold text-emerald-400">HEUTE • WIEN & NÖ</span>
-            <h4 class="font-display font-bold text-base text-white mt-2" data-i18n="m5_title">DJI Matrice 4T Drohnenflotte</h4>
-            <p class="text-xs text-slate-400 mt-2 leading-relaxed" data-i18n="m5_desc">
-              Autonome Wärmebild-Luftüberwachung großflächiger Industriezonen im südlichen Niederösterreich.
-            </p>
-          </div>
-        </div>
-      </div>
+      <div id="skills-container" class="story-values"><div class="story-value"><div><span data-i18n="bar_1">Verlässlichkeit &amp; Professionalität</span><strong>100%</strong></div><div class="story-bar"><div class="skill-fill" data-width="100%"></div></div></div><div class="story-value"><div><span data-i18n="bar_2">Diskretion &amp; Vertrauen</span><strong>98%</strong></div><div class="story-bar"><div class="skill-fill" data-width="98%"></div></div></div><div class="story-value"><div><span data-i18n="bar_3">Flexibilität &amp; Reaktionsgeschwindigkeit</span><strong>95%</strong></div><div class="story-bar"><div class="skill-fill" data-width="95%"></div></div></div><div class="story-value"><div><span data-i18n="bar_4">Kundennähe &amp; individuelle Lösungen</span><strong>92%</strong></div><div class="story-bar"><div class="skill-fill" data-width="92%"></div></div></div></div>
+      <div class="history-section"><div class="history-heading"><p class="story-eyebrow" data-i18n="hist_badge">UNTERNEHMENSHISTORIE SEIT 2004</p><h3 data-i18n="hist_title">Wir sind Österreichs größte Detektei</h3></div><ol class="history-list"><li><span class="history-date">11.02.2004 <small>WR. NEUSTADT</small></span><div><h4 data-i18n="m1_title">Gründung durch Wolfgang Höfer</h4><p data-i18n="m1_desc">Gründung der NSA Bewachungs-Detektei GmbH in Wiener Neustadt zur Vereinigung höchster Ermittlungs- und Sicherheitsstandards.</p></div></li><li><span class="history-date">2010 <small>BAD VÖSLAU</small></span><div><h4 data-i18n="m2_title">Leitbetriebe Austria</h4><p data-i18n="m2_desc">Aufnahme in den Kreis der Leitbetriebe Austria – feierliche Zertifikatsübergabe durch Außenminister Dr. Michael Spindelegger.</p></div></li><li><span class="history-date">2016 <small>WELTWEIT</small></span><div><h4 data-i18n="m3_title">Internationale Expansion</h4><p data-i18n="m3_desc">Ausweitung der Ermittlungs-, Begleit- und Personenschutz-Operationen auf internationale Einsätze.</p></div></li><li><span class="history-date">2017 <small>WIEN</small></span><div><h4 data-i18n="m4_title">Quality Austria ISO</h4><p data-i18n="m4_desc">Erfolgreiche ISO-Zertifizierung durch Quality Austria in Wien als Bestätigung höchster Prozessqualität.</p></div></li><li><span class="history-date"><span data-i18n="history_today">HEUTE</span> <small>WIEN &amp; NÖ</small></span><div><h4 data-i18n="m5_title">DJI Matrice 4T Drohnenflotte</h4><p data-i18n="m5_desc">Autonome Wärmebild-Luftüberwachung großflächiger Industriezonen im südlichen Niederösterreich.</p></div></li></ol></div>
     </div>
   </section>
 
