@@ -1,0 +1,52 @@
+/* A warmer, brighter finish for navigation, contact and footer. */
+:root{--rose:#b92e45;--rose-bright:#e65c6d;--paper:#f4f1ef;--text-ink:#24252b}
+body{background:#25252c}
+.site-nav{background:linear-gradient(100deg,#202126,#2f252b 58%,#28272f)}
+.nav-wrap{background:linear-gradient(115deg,#303037,#29272e 65%,#392a31);border-color:#ffffff25}
+.nav-language{gap:3px;padding:4px;background:#181a20;border:1px solid #ffffff24;border-radius:11px}
+.nav-language .language-icon{display:grid;place-items:center;width:30px;height:30px;color:#e1a3ac;background:#ffffff0c;border-radius:8px}
+.nav-language .language-icon svg{width:17px;height:17px;margin:0}
+.nav-language button{min-width:31px;min-height:30px;padding:0 6px!important;border-radius:7px;color:#c2bfc2!important;transition:background .2s,color .2s}
+.nav-language button[aria-pressed=true]{background:linear-gradient(135deg,#f5eeee,#e9d9dd)!important;color:#752536!important}
+.nav-contact,.mobile-call{background:linear-gradient(115deg,#ad203a,#d44758);box-shadow:0 8px 22px #a91d3640}
+.nav-contact:hover,.mobile-call:hover{background:linear-gradient(115deg,#c02b43,#e35968)}
+#services{background:linear-gradient(140deg,#303037 0%,#292a31 50%,#362c32 100%)}
+#assistant{background:linear-gradient(120deg,#24252d,#303039 55%,#342a30)}
+#innovation{background:linear-gradient(135deg,#303038,#29292f 60%,#3a2c32)}
+.service-card{background:linear-gradient(145deg,#3c3b41,#303038 70%);border-color:#ffffff28}
+#contact{background:radial-gradient(ellipse at 8% 10%,#f8e7e8 0%,transparent 38%),linear-gradient(125deg,#f8f6f4,#ecebed 60%,#f4e9ea);border-color:#e3dddc;color:#29272d}
+#contact h2,#contact h3,#contact .text-white{color:#25242a}
+#contact .text-slate-400,#contact .text-slate-300,#contact .text-slate-200{color:#625f67}
+#contact .text-crimson-400,#contact .text-champagne-400{color:#a5223b}
+#contact [data-i18n="cnt_badge"]{background:#ad24400e;border-color:#b92e4533;color:#a5223b}
+#contact .contact-hotline{background:linear-gradient(115deg,#f8e0e2,#fff9f8);border-color:#d79ca5;box-shadow:0 14px 35px #8e3a4810}
+#contact .contact-hotline a:first-child{color:#542632}
+#contact .glass-panel:not(.contact-form-card){background:#ffffffa8;border:1px solid #ded9d8;box-shadow:0 8px 30px #49383c0b}
+#contact .contact-form-card{background:linear-gradient(145deg,#fff,#fbf7f6);border:1px solid #e5dedd;border-radius:24px;box-shadow:0 30px 70px #51444a1c,0 2px 8px #51444a0a}
+#contact .contact-form-card h3{font-size:clamp(24px,2.3vw,30px);letter-spacing:-.04em}
+#contact .contact-form-card>p{line-height:1.65;max-width:55ch}
+#contact label{color:#4e4a52}
+#contact input:not([type=checkbox]),#contact select,#contact textarea{background:#f8f7f7;border:1px solid #ddd8da;color:#27252c;min-height:50px}
+#contact input::placeholder,#contact textarea::placeholder{color:#89858c;opacity:1}
+#contact input:not([type=checkbox]):focus,#contact select:focus,#contact textarea:focus{background:#fff;border-color:#be5062;box-shadow:0 0 0 3px #c8586b25}
+#contact input[type=checkbox]{accent-color:#ba3049}
+#contact button[type=submit]{background:linear-gradient(110deg,#a92139,#d64559);box-shadow:0 12px 25px #ad29432c}
+#contact .form-hint{color:#77717a}
+.site-footer{position:relative;overflow:hidden;background:radial-gradient(ellipse at 90% 0%,#633b49 0%,transparent 36%),linear-gradient(120deg,#25262e,#343039 58%,#282a32);color:#dbd6d9;border-color:#ffffff1c}
+.site-footer:before{content:'';position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#a5233a,#f09aa2 55%,#805268)}
+.site-footer .footer-intro{padding:30px 0 50px;margin-bottom:50px;align-items:center;border-color:#ffffff24}
+.footer-intro p{color:#f3b4bb}
+.footer-intro h2{max-width:650px;font-size:clamp(32px,4.4vw,54px)}
+.footer-cta{background:linear-gradient(115deg,#b62941,#df5666);border-radius:12px;box-shadow:0 12px 30px #13080c38}
+.footer-cta:after{content:'↗';font-size:20px;margin-left:22px;font-weight:400}
+.footer-cta:hover{background:linear-gradient(115deg,#c13349,#ec6976)}
+.site-footer .footer-brand img{background:#ffffff12;border:1px solid #ffffff22}
+.site-footer .footer-brand small{color:#efb0b8}
+.site-footer h4{font-size:11px;letter-spacing:.12em;color:#f0c4c8;margin-bottom:20px}
+.site-footer ul{color:#ded8db;line-height:1.6}
+.site-footer ul :is(a,button){transition:color .2s}
+.site-footer ul :is(a,button):hover{color:#ffb5bf}
+.site-footer .footer-addresses{color:#c2bcc0}
+.site-footer .text-slate-500{color:#b3aaaf}
+@media(max-width:680px){.nav-language{gap:2px;padding:3px}.nav-language .language-icon{width:25px;height:30px}.nav-language .language-icon svg{width:16px;height:16px}.nav-language button{min-width:26px;padding:0 4px!important}.nav-wrap{gap:6px}.nav-actions{gap:5px}#contact .contact-form-card{border-radius:20px}.site-footer .footer-intro{padding-top:10px;padding-bottom:30px;margin-bottom:34px;align-items:start}.footer-cta{justify-content:space-between}.site-footer{padding-bottom:100px}}
+#contact button[type=submit]{color:#fff}
