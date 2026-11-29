@@ -13,9 +13,8 @@
   #services{padding-top:68px;padding-bottom:70px}
   #services>div{padding-left:20px;padding-right:20px}
   #services>div>div:first-child p{line-height:1.6}
-  #service-filters{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;max-width:100%;padding:2px 1px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  #service-filters::-webkit-scrollbar{display:none}
-  #service-filters .filter-btn{flex:0 0 auto;white-space:nowrap}
+  #service-filters{width:100%;max-width:100%;flex-direction:column;align-items:stretch;gap:8px;padding:0}
+  #service-filters .filter-btn{width:100%;min-height:44px;text-align:left;white-space:normal}
   #services-grid.services-photo{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;align-items:stretch;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:1px;-webkit-overflow-scrolling:touch;margin-top:24px;padding:2px 2px 12px;scrollbar-width:thin;scrollbar-color:#c94756 #e8e5e6}
   #services-grid.services-photo .service-card{min-width:0;scroll-snap-align:start}
   #services-grid.services-photo .service-card>div:first-child>div:first-child{height:160px}
