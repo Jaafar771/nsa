@@ -478,6 +478,7 @@
         stat_5_sub: 'Im In- und Ausland schätzen unsere Kunden die Dienstleistungen der NSA.',
         srv_badge: 'LEISTUNGS-PORTFOLIO',
         srv_title: 'Unsere Leistungen.',
+        srv_swipe: 'Seitlich wischen, um alle Leistungen zu entdecken',
         srv_subtitle: 'Von der 24h-Notrufzentrale über klassische Detekteiarbeit bis zur zertifizierten Datenträgervernichtung und kommunalen Sicherheitsdiensten – alles aus einer Hand.',
         cat_all: 'Alle Leistungen',
         cat_guarding: 'Bewachung & Schutz',
@@ -667,6 +668,7 @@
         stat_5_sub: 'Clients in Austria and abroad value NSA’s services.',
         srv_badge: 'SERVICE PORTFOLIO',
         srv_title: 'Our services.',
+        srv_swipe: 'Swipe to explore all services',
         srv_subtitle: 'From our 24/7 emergency control center and corporate detective investigations to certified data destruction and municipal services – comprehensive protection from a single source.',
         cat_all: 'All services',
         cat_guarding: 'Guarding & Protection',
@@ -823,7 +825,7 @@
       }
 
       if (currentViewMode === 'grid') {
-        grid.className = 'mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7';
+        grid.className = 'services-photo mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7';
         filtered.forEach(srv => {
           const card = document.createElement('div');
           card.className = 'glass-panel service-card rounded-2xl overflow-hidden flex flex-col justify-between group cursor-pointer';
@@ -1341,6 +1343,7 @@
     function initTacticalCanvas() {
       const canvas = document.getElementById('tacticalCanvas');
       if (!canvas) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const ctx = canvas.getContext('2d');
       let width, height, angle = 0;
       const mouse = { x: -9999, y: -9999 };
@@ -1350,7 +1353,7 @@
         width = canvas.width = canvas.offsetWidth;
         height = canvas.height = canvas.offsetHeight;
         nodes.length = 0;
-        const count = Math.min(34, Math.floor(width / 42));
+        const count = width <= 680 ? 7 : Math.min(34, Math.floor(width / 42));
         for (let i = 0; i < count; i++) {
           nodes.push({
             x: Math.random() * width,
@@ -1374,9 +1377,10 @@
         ctx.clearRect(0, 0, width, height);
 
         // Radar Sweep on Right Side
-        const cx = width * 0.74;
-        const cy = height * 0.45;
-        const maxR = Math.min(width, height) * 0.46;
+        const mobile = width <= 680;
+        const cx = width * (mobile ? 0.86 : 0.74);
+        const cy = height * (mobile ? 0.37 : 0.45);
+        const maxR = Math.min(width, height) * (mobile ? 0.58 : 0.46);
 
         for (let i = 1; i <= 4; i++) {
           ctx.beginPath();
@@ -1439,7 +1443,7 @@
           ctx.fill();
         }
 
-        angle += 0.008;
+        angle += mobile ? 0.005 : 0.008;
         requestAnimationFrame(draw);
       }
       draw();
