@@ -1342,6 +1342,16 @@
       draw();
     }
 
+    function initGlassNavigation() {
+      const navbar = document.getElementById('navbar');
+      const hero = document.querySelector('.hero-stage');
+      if (!navbar || !hero) return;
+      const update = () => navbar.classList.toggle('nav-scrolled', hero.getBoundingClientRect().bottom <= navbar.offsetHeight + 10);
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update, { passive: true });
+      update();
+    }
+
     function initQuickTools() {
       const topButton = document.getElementById('back-to-top');
       const toggle = document.getElementById('quick-contact-toggle');
@@ -1372,5 +1382,6 @@
       initObservers();
       initTacticalCanvas();
       initQuickTools();
+      initGlassNavigation();
     });
   
