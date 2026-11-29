@@ -1007,7 +1007,7 @@
           </div>
           <div class="p-3 rounded-xl bg-obsidian-950/90 border border-white/10">
             <span class="text-[10px] font-mono text-slate-400 block">${currentLang === 'de' ? 'LEITSTELLE' : 'COMMAND HUB'}</span>
-            <span class="text-xs font-semibold text-emerald-400 mt-0.5 block">Wien & Leobersdorf 24/7</span>
+            <span class="text-xs font-semibold text-crimson-400 mt-0.5 block">Wien & Leobersdorf 24/7</span>
           </div>
         </div>
 
