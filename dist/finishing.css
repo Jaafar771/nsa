@@ -13,3 +13,6 @@
 .nav-desktop a{background:#ffffff08;border-color:#ffffff14}
 .site-footer{padding-bottom:110px}
 @media(max-width:680px){.site-footer{padding-bottom:105px}}
+
+/* Consistent vector arrows on iOS and other platforms. */
+.arrow-icon{display:inline-block;width:1em;height:1em;vertical-align:-0.125em;flex:none}

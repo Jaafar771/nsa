@@ -915,7 +915,7 @@
               </div>
             </div>
             <button onclick="event.stopPropagation(); selectServiceAndScroll('${srv.title[currentLang].replace(/'/g, "\\'")}')" class="shrink-0 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-crimson-600 text-xs font-semibold text-white transition">
-              ${i18n[currentLang].card_inquire} →
+              ${i18n[currentLang].card_inquire} <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14 M13 6l6 6-6 6" /></svg>
             </button>
           `;
           grid.appendChild(row);
@@ -1012,7 +1012,7 @@
         </div>
 
         <button onclick="transferBriefingToForm('${srv.title[currentLang].replace(/'/g, "\\'")}', '${summaryNote.replace(/'/g, "\\'")}')" class="w-full py-3.5 px-5 rounded-xl bg-crimson-600 hover:bg-crimson-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-crimson-600/25 transition">
-          ${currentLang === 'de' ? 'Briefing in Anfrage übernehmen →' : 'Transfer Briefing to Inquiry →'}
+          ${currentLang === 'de' ? 'Briefing in Anfrage übernehmen' : 'Transfer Briefing to Inquiry'} <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14 M13 6l6 6-6 6" /></svg>
         </button>
       `;
     }
