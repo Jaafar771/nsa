@@ -3,8 +3,6 @@
     let refreshHistoryProgress = () => {};
     document.getElementById('lang-de').setAttribute('aria-pressed','true');
     document.getElementById('lang-en').setAttribute('aria-pressed','false');
-    let currentCategory = 'all';
-    let currentSearch = '';
     let selectedServiceId = 0;
 
     // All 12 Authentic Services from nsa-security.at with High-Res Photography & Bilingual Copy
@@ -478,6 +476,7 @@
         stat_5_sub: 'Im In- und Ausland schätzen unsere Kunden die Dienstleistungen der NSA.',
         srv_badge: 'LEISTUNGS-PORTFOLIO',
         srv_title: 'Unsere Leistungen.',
+        srv_heading_first: 'Was können wir', srv_heading_second: 'für Sie tun?',
         srv_intro_new: 'Wählen Sie eine Leistung und erfahren Sie, wie wir Sie unterstützen können.',
         srv_list_heading: 'LEISTUNGEN IM ÜBERBLICK', srv_choose: 'LEISTUNG AUSWÄHLEN', srv_our_service: 'UNSERE LEISTUNG',
         srv_consult: 'Beratung zu diesem Bereich', srv_more: 'Mehr erfahren', srv_personal: 'Persönlich. Diskret. Verlässlich.',
@@ -671,6 +670,7 @@
         stat_5_sub: 'Clients in Austria and abroad value NSA’s services.',
         srv_badge: 'SERVICE PORTFOLIO',
         srv_title: 'Our services.',
+        srv_heading_first: 'How can we', srv_heading_second: 'help you?',
         srv_intro_new: 'Choose a service and discover how we can support you.',
         srv_list_heading: 'SERVICES AT A GLANCE', srv_choose: 'SELECT A SERVICE', srv_our_service: 'OUR SERVICE',
         srv_consult: 'Discuss this service', srv_more: 'Learn more', srv_personal: 'Personal. Discreet. Reliable.',
@@ -798,9 +798,6 @@
     }
     function renderServices() {
       const list = document.getElementById('service-list');
-      const choice = document.getElementById('service-choice');
-      const detail = document.getElementById('service-detail');
-      const empty = document.getElementById('service-empty');
       const select = document.getElementById('f-service');
       const previousIndex = select.selectedIndex;
       select.replaceChildren();
@@ -811,18 +808,9 @@
         select.appendChild(option);
       });
       if (previousIndex >= 0 && previousIndex < select.options.length) select.selectedIndex = previousIndex;
-
-      const query = currentSearch.trim().toLowerCase();
-      const filtered = servicesData.filter(service =>
-        (currentCategory === 'all' || service.category === currentCategory) &&
-        (!query || service.title[currentLang].toLowerCase().includes(query) || service.short[currentLang].toLowerCase().includes(query))
-      );
-      if (!filtered.some(service => service.id === selectedServiceId) && filtered.length) selectedServiceId = filtered[0].id;
-      document.getElementById('service-count').textContent = filtered.length;
+      document.getElementById('service-count').textContent = servicesData.length;
       list.replaceChildren();
-      choice.replaceChildren();
-      document.querySelectorAll('#service-filters .filter-btn').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === currentCategory)));
-      filtered.forEach(service => {
+      servicesData.forEach(service => {
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'service-list-item';
@@ -837,24 +825,14 @@
         button.append(name, mark);
         button.addEventListener('click', () => chooseService(service.id));
         list.appendChild(button);
-        const option = document.createElement('option');
-        option.value = service.id;
-        option.textContent = service.title[currentLang];
-        choice.appendChild(option);
       });
-      detail.hidden = !filtered.length;
-      choice.disabled = !filtered.length;
-      empty.hidden = !!filtered.length;
-      empty.textContent = currentLang === 'de' ? 'Keine Leistungen für Ihre Suche gefunden.' : 'No services matched your search.';
-      if (filtered.length) chooseService(selectedServiceId);
+      chooseService(selectedServiceId);
     }
 
     function chooseService(id) {
       const service = servicesData.find(item => item.id === id);
       if (!service) return;
       selectedServiceId = id;
-      const choice = document.getElementById('service-choice');
-      if ([...choice.options].some(option => Number(option.value) === id)) choice.value = String(id);
       document.querySelectorAll('.service-list-item').forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.serviceId) === id)));
       const detail = document.getElementById('service-detail');
       detail.innerHTML = `
@@ -871,23 +849,6 @@
       }, { once: true });
       detail.querySelector('.service-detail-primary').addEventListener('click', () => selectServiceAndScroll(service.title[currentLang]));
       detail.querySelector('.service-detail-secondary').addEventListener('click', () => openServiceModal(service.id));
-    }
-
-    function filterServices(category) {
-      currentCategory = category;
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        if (btn.dataset.filter === category) {
-          btn.className = 'filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-crimson-600 text-white shadow-lg shadow-crimson-600/20 transition-all';
-        } else {
-          btn.className = 'filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-obsidian-800 text-slate-300 hover:text-white border border-white/10 transition-all';
-        }
-      });
-      renderServices();
-    }
-
-    function handleSearch(val) {
-      currentSearch = val;
-      renderServices();
     }
 
     // 3-Step Configurator Logic
@@ -1020,15 +981,11 @@
         enBtn.className = 'px-2.5 py-1.5 text-xs font-bold rounded-lg transition-all text-slate-400 hover:text-white flex items-center gap-1';
         document.querySelectorAll('.lang-btn-mobile-de').forEach(b => b.className = 'lang-btn-mobile-de px-2 py-1 text-xs font-bold rounded bg-crimson-600 text-white');
         document.querySelectorAll('.lang-btn-mobile-en').forEach(b => b.className = 'lang-btn-mobile-en px-2 py-1 text-xs font-bold rounded text-slate-400');
-        document.getElementById('service-search').placeholder = 'Leistung suchen …';
-        document.getElementById('service-search').setAttribute('aria-label', 'Leistung suchen');
       } else {
         enBtn.className = 'px-2.5 py-1.5 text-xs font-bold rounded-lg transition-all bg-crimson-600 text-white shadow-sm flex items-center gap-1';
         deBtn.className = 'px-2.5 py-1.5 text-xs font-bold rounded-lg transition-all text-slate-400 hover:text-white flex items-center gap-1';
         document.querySelectorAll('.lang-btn-mobile-en').forEach(b => b.className = 'lang-btn-mobile-en px-2 py-1 text-xs font-bold rounded bg-crimson-600 text-white');
         document.querySelectorAll('.lang-btn-mobile-de').forEach(b => b.className = 'lang-btn-mobile-de px-2 py-1 text-xs font-bold rounded text-slate-400');
-        document.getElementById('service-search').placeholder = 'Search services …';
-        document.getElementById('service-search').setAttribute('aria-label', 'Search services');
       }
 
       document.querySelectorAll('[data-i18n]').forEach(el => {

@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="footer-redesign.css" />
   <link rel="stylesheet" href="uiverse-cards.css" />
   <link rel="stylesheet" href="mobile-refinements.css" />
-  <link rel="stylesheet" href="service-explorer.css" />
+  <link rel="stylesheet" href="service-explorer.css?v=2" />
 </head>
 <body class="antialiased selection:bg-crimson-600 selection:text-white">
 
@@ -120,29 +120,15 @@ Mit Verantwortung.</h1><p data-i18n="studio_hero_copy">Für Menschen, Unternehme
   <section id="services" class="service-explorer-section">
     <div class="service-explorer-wrap">
       <header class="service-explorer-heading">
-        <div><p class="service-explorer-eyebrow" data-i18n="srv_badge">LEISTUNGS-PORTFOLIO</p><h2 data-i18n="srv_title">Unsere Leistungen.</h2></div>
+        <h2><span data-i18n="srv_heading_first">Was können wir</span><span data-i18n="srv_heading_second">für Sie tun?</span></h2>
         <p data-i18n="srv_intro_new">Wählen Sie eine Leistung und erfahren Sie, wie wir Sie unterstützen können.</p>
       </header>
-      <div class="service-explorer-tools">
-        <div id="service-filters" class="service-explorer-filters" aria-label="Leistungskategorien">
-          <button type="button" onclick="filterServices('all')" data-filter="all" class="filter-btn active" data-i18n="cat_all">Alle Leistungen</button>
-          <button type="button" onclick="filterServices('guarding')" data-filter="guarding" class="filter-btn" data-i18n="cat_guarding">Bewachung &amp; Schutz</button>
-          <button type="button" onclick="filterServices('investigation')" data-filter="investigation" class="filter-btn" data-i18n="cat_investigation">Detektei &amp; Consulting</button>
-          <button type="button" onclick="filterServices('municipal')" data-filter="municipal" class="filter-btn" data-i18n="cat_municipal">Kommunen &amp; Academy</button>
-        </div>
-        <div class="service-search-wrap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
-          <input id="service-search" type="search" oninput="handleSearch(this.value)" aria-label="Leistung suchen" placeholder="Leistung suchen …" />
-        </div>
-      </div>
       <div class="service-explorer" id="service-explorer">
         <aside class="service-explorer-sidebar" aria-labelledby="service-list-heading">
           <div class="service-explorer-list-heading"><span id="service-list-heading" data-i18n="srv_list_heading">LEISTUNGEN IM ÜBERBLICK</span><span id="service-count" class="service-count"></span></div>
           <div id="service-list" class="service-explorer-list"></div>
         </aside>
-        <div class="service-mobile-choice"><label for="service-choice" data-i18n="srv_choose">LEISTUNG AUSWÄHLEN</label><select id="service-choice" onchange="chooseService(Number(this.value))"></select></div>
         <article id="service-detail" class="service-explorer-detail" aria-live="polite"></article>
-        <p id="service-empty" class="service-explorer-empty" hidden></p>
       </div>
     </div>
   </section>
@@ -699,6 +685,6 @@ Mit Verantwortung.</h1><p data-i18n="studio_hero_copy">Für Menschen, Unternehme
   </div>
 
   <!-- JAVASCRIPT ENGINE -->
-  <script src="app.js" defer></script>
+  <script src="app.js?v=2" defer></script>
 </body>
 </html>

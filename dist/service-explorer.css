@@ -64,3 +64,16 @@
   .service-explorer-empty{padding:32px 20px}
 }
 @media(max-width:360px){.service-detail-actions{flex-direction:column}.service-detail-actions button{width:100%}.service-detail-content h3{font-size:25px}}
+
+/* Visible service list and image panel, matching the requested composition. */
+#services .service-explorer-heading h2 span{display:block}
+#services .service-explorer-heading h2 span:last-child{color:#bd2e40}
+.service-explorer-heading{margin-bottom:38px}
+.service-explorer-list{scrollbar-color:#bb3a4c #2b292f;scrollbar-width:thin}
+@media(max-width:680px){
+  .service-explorer-heading{margin-bottom:26px}
+  .service-explorer-sidebar{display:block;padding:18px 14px 16px}
+  .service-explorer-list{max-height:245px;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;padding-right:4px}
+  .service-explorer-list-heading{padding-bottom:12px}
+  .service-list-item{min-height:44px;font-size:13px}
+}
