@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="footer-redesign.css" />
   <link rel="stylesheet" href="uiverse-cards.css" />
   <link rel="stylesheet" href="mobile-refinements.css" />
+  <link rel="stylesheet" href="service-explorer.css" />
 </head>
 <body class="antialiased selection:bg-crimson-600 selection:text-white">
 
@@ -115,69 +116,34 @@ Mit Verantwortung.</h1><p data-i18n="studio_hero_copy">Für Menschen, Unternehme
   </section>
   <section class="operations-band" aria-label="Einsatzbereiche"><div class="operations-inner"><div class="operations-summary"><p data-i18n="hud_label">EINSATZLEITUNG ÖSTERREICH</p><h2 data-i18n="hud_title">NSA Command &amp; Control</h2><span data-i18n="ops_intro">Zwei Standorte. Ein direkter Draht zu Ihrer Sicherheit.</span><div class="operations-availability"><i></i><span data-i18n="ops_available">24/7 für Sie erreichbar</span></div></div><div class="operations-content"><div class="operations-locations"><div><small data-i18n="hud_loc1">Zentrale Wien</small><strong>Kärntner Straße 17/12</strong><span>1010 Wien</span></div><div><small data-i18n="hud_loc2">Einsatzzentrum NÖ</small><strong>Aredstraße 7 / Top 310</strong><span>2544 Leobersdorf</span></div></div><p class="operations-links-label" data-i18n="ops_services">DIREKT ZU UNSEREN EINSATZBEREICHEN</p><div class="operations-links"><button onclick="openServiceModal(0)"><span data-i18n="hud_q1">24h-Notrufzentrale &amp; Alarmbetreuung</span><span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7 M7 7h10v10" /></svg></span></button><button onclick="openServiceModal(3)"><span data-i18n="hud_q2">Detektei &amp; Wirtschaftsermittlungen</span><span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7 M7 7h10v10" /></svg></span></button><button onclick="openServiceModal(1)"><span data-i18n="hud_q3">Objektschutz, Werkschutz &amp; Drohnen</span><span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7 M7 7h10v10" /></svg></span></button></div></div></div></section>
 
-  <!-- ALL 12 PHOTOGRAPHIC SERVICES SECTION WITH FILTER, SEARCH & VIEW TOGGLE -->
-  <section id="services" class="py-20 sm:py-28 bg-obsidian-850 relative">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Section Header -->
-      <div class="max-w-3xl mx-auto text-center reveal">
-        <span class="inline-block px-3.5 py-1 rounded-full bg-crimson-600/15 border border-crimson-500/30 text-crimson-400 text-xs font-mono uppercase tracking-widest mb-3" data-i18n="srv_badge">
-          LEISTUNGS-PORTFOLIO
-        </span>
-        <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight" data-i18n="srv_title">
-          Unsere Leistungen.
-        </h2>
-        <p class="mt-4 text-slate-400 text-base sm:text-lg" data-i18n="srv_subtitle">
-          Von der 24h-Notrufzentrale über klassische Detekteiarbeit bis zur zertifizierten Datenträgervernichtung und kommunalen Sicherheitsdiensten – alles aus einer Hand.
-        </p>
-      </div>
-
-      <!-- Filter Tabs, Instant Search Bar & View Mode Switch -->
-      <div class="mt-10 flex flex-col xl:flex-row items-center justify-between gap-4 reveal">
-        <div class="flex flex-wrap items-center justify-center gap-2" id="service-filters">
-          <button onclick="filterServices('all')" data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-crimson-600 text-white shadow-lg shadow-crimson-600/20 transition-all" data-i18n="cat_all">
-            Alle Leistungen
-          </button>
-          <button onclick="filterServices('guarding')" data-filter="guarding" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-obsidian-800 text-slate-300 hover:text-white border border-white/10 transition-all" data-i18n="cat_guarding">
-            Bewachung & Schutz
-          </button>
-          <button onclick="filterServices('investigation')" data-filter="investigation" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-obsidian-800 text-slate-300 hover:text-white border border-white/10 transition-all" data-i18n="cat_investigation">
-            Detektei & Consulting
-          </button>
-          <button onclick="filterServices('municipal')" data-filter="municipal" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-obsidian-800 text-slate-300 hover:text-white border border-white/10 transition-all" data-i18n="cat_municipal">
-            Kommunen & Academy
-          </button>
+  <!-- Service explorer -->
+  <section id="services" class="service-explorer-section">
+    <div class="service-explorer-wrap">
+      <header class="service-explorer-heading">
+        <div><p class="service-explorer-eyebrow" data-i18n="srv_badge">LEISTUNGS-PORTFOLIO</p><h2 data-i18n="srv_title">Unsere Leistungen.</h2></div>
+        <p data-i18n="srv_intro_new">Wählen Sie eine Leistung und erfahren Sie, wie wir Sie unterstützen können.</p>
+      </header>
+      <div class="service-explorer-tools">
+        <div id="service-filters" class="service-explorer-filters" aria-label="Leistungskategorien">
+          <button type="button" onclick="filterServices('all')" data-filter="all" class="filter-btn active" data-i18n="cat_all">Alle Leistungen</button>
+          <button type="button" onclick="filterServices('guarding')" data-filter="guarding" class="filter-btn" data-i18n="cat_guarding">Bewachung &amp; Schutz</button>
+          <button type="button" onclick="filterServices('investigation')" data-filter="investigation" class="filter-btn" data-i18n="cat_investigation">Detektei &amp; Consulting</button>
+          <button type="button" onclick="filterServices('municipal')" data-filter="municipal" class="filter-btn" data-i18n="cat_municipal">Kommunen &amp; Academy</button>
         </div>
-
-        <div class="flex items-center gap-3 w-full xl:w-auto justify-center">
-          <!-- Instant Search Input -->
-          <div class="relative flex-1 sm:w-72">
-            <input
-              type="text"
-              id="service-search"
-              oninput="handleSearch(this.value)"
-              placeholder="Service suchen (z.B. Detektei, ÖNORM)..."
-              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-crimson-500 transition"
-            />
-            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-          </div>
-
-          <!-- View Toggle: Visual Photo Grid vs Compact Matrix -->
-          <div class="inline-flex items-center bg-obsidian-950 p-1 rounded-xl border border-white/10 shrink-0" role="group" aria-label="View Switcher">
-            <button id="view-grid-btn" onclick="setViewMode('grid')" class="p-2 rounded-lg bg-crimson-600 text-white transition" title="Photo Grid View">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
-            </button>
-            <button id="view-matrix-btn" onclick="setViewMode('matrix')" class="p-2 rounded-lg text-slate-400 hover:text-white transition" title="Compact Tactical Matrix">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-            </button>
-          </div>
+        <div class="service-search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+          <input id="service-search" type="search" oninput="handleSearch(this.value)" aria-label="Leistung suchen" placeholder="Leistung suchen …" />
         </div>
       </div>
-
-      <!-- Services Container -->
-      <div id="services-grid" class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-        <!-- Cards injected dynamically -->
+      <div class="service-explorer" id="service-explorer">
+        <aside class="service-explorer-sidebar" aria-labelledby="service-list-heading">
+          <div class="service-explorer-list-heading"><span id="service-list-heading" data-i18n="srv_list_heading">LEISTUNGEN IM ÜBERBLICK</span><span id="service-count" class="service-count"></span></div>
+          <div id="service-list" class="service-explorer-list"></div>
+        </aside>
+        <div class="service-mobile-choice"><label for="service-choice" data-i18n="srv_choose">LEISTUNG AUSWÄHLEN</label><select id="service-choice" onchange="chooseService(Number(this.value))"></select></div>
+        <article id="service-detail" class="service-explorer-detail" aria-live="polite"></article>
+        <p id="service-empty" class="service-explorer-empty" hidden></p>
       </div>
-      <p class="service-swipe-hint"><span data-i18n="srv_swipe">Seitlich wischen, um alle Leistungen zu entdecken</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></p>
     </div>
   </section>
 

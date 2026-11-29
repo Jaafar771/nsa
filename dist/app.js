@@ -5,7 +5,7 @@
     document.getElementById('lang-en').setAttribute('aria-pressed','false');
     let currentCategory = 'all';
     let currentSearch = '';
-    let currentViewMode = 'grid';
+    let selectedServiceId = 0;
 
     // All 12 Authentic Services from nsa-security.at with High-Res Photography & Bilingual Copy
     const servicesData = [
@@ -478,6 +478,9 @@
         stat_5_sub: 'Im In- und Ausland schätzen unsere Kunden die Dienstleistungen der NSA.',
         srv_badge: 'LEISTUNGS-PORTFOLIO',
         srv_title: 'Unsere Leistungen.',
+        srv_intro_new: 'Wählen Sie eine Leistung und erfahren Sie, wie wir Sie unterstützen können.',
+        srv_list_heading: 'LEISTUNGEN IM ÜBERBLICK', srv_choose: 'LEISTUNG AUSWÄHLEN', srv_our_service: 'UNSERE LEISTUNG',
+        srv_consult: 'Beratung zu diesem Bereich', srv_more: 'Mehr erfahren', srv_personal: 'Persönlich. Diskret. Verlässlich.',
         srv_swipe: 'Seitlich wischen, um alle Leistungen zu entdecken',
         srv_subtitle: 'Von der 24h-Notrufzentrale über klassische Detekteiarbeit bis zur zertifizierten Datenträgervernichtung und kommunalen Sicherheitsdiensten – alles aus einer Hand.',
         cat_all: 'Alle Leistungen',
@@ -668,6 +671,9 @@
         stat_5_sub: 'Clients in Austria and abroad value NSA’s services.',
         srv_badge: 'SERVICE PORTFOLIO',
         srv_title: 'Our services.',
+        srv_intro_new: 'Choose a service and discover how we can support you.',
+        srv_list_heading: 'SERVICES AT A GLANCE', srv_choose: 'SELECT A SERVICE', srv_our_service: 'OUR SERVICE',
+        srv_consult: 'Discuss this service', srv_more: 'Learn more', srv_personal: 'Personal. Discreet. Reliable.',
         srv_swipe: 'Swipe to explore all services',
         srv_subtitle: 'From our 24/7 emergency control center and corporate detective investigations to certified data destruction and municipal services – comprehensive protection from a single source.',
         cat_all: 'All services',
@@ -791,152 +797,80 @@
       return '<svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths[id % paths.length] + '</svg>';
     }
     function renderServices() {
-      const grid = document.getElementById('services-grid');
+      const list = document.getElementById('service-list');
+      const choice = document.getElementById('service-choice');
+      const detail = document.getElementById('service-detail');
+      const empty = document.getElementById('service-empty');
       const select = document.getElementById('f-service');
-      grid.innerHTML = '';
-
       const previousIndex = select.selectedIndex;
-      select.innerHTML = '';
-      servicesData.forEach(s => {
-        const opt = document.createElement('option');
-        opt.value = s.title[currentLang];
-        opt.textContent = s.title[currentLang];
-        select.appendChild(opt);
+      select.replaceChildren();
+      servicesData.forEach(service => {
+        const option = document.createElement('option');
+        option.value = service.title[currentLang];
+        option.textContent = service.title[currentLang];
+        select.appendChild(option);
       });
       if (previousIndex >= 0 && previousIndex < select.options.length) select.selectedIndex = previousIndex;
 
-      const filtered = servicesData.filter(s => {
-        const matchesCat = currentCategory === 'all' || s.category === currentCategory;
-        const q = currentSearch.trim().toLowerCase();
-        const matchesSearch = !q ||
-          s.title[currentLang].toLowerCase().includes(q) ||
-          s.short[currentLang].toLowerCase().includes(q);
-        return matchesCat && matchesSearch;
+      const query = currentSearch.trim().toLowerCase();
+      const filtered = servicesData.filter(service =>
+        (currentCategory === 'all' || service.category === currentCategory) &&
+        (!query || service.title[currentLang].toLowerCase().includes(query) || service.short[currentLang].toLowerCase().includes(query))
+      );
+      if (!filtered.some(service => service.id === selectedServiceId) && filtered.length) selectedServiceId = filtered[0].id;
+      document.getElementById('service-count').textContent = filtered.length;
+      list.replaceChildren();
+      choice.replaceChildren();
+      document.querySelectorAll('#service-filters .filter-btn').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === currentCategory)));
+      filtered.forEach(service => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'service-list-item';
+        button.dataset.serviceId = service.id;
+        button.setAttribute('aria-pressed', String(service.id === selectedServiceId));
+        const name = document.createElement('span');
+        name.textContent = service.title[currentLang];
+        const mark = document.createElement('span');
+        mark.className = 'service-list-mark';
+        mark.setAttribute('aria-hidden', 'true');
+        mark.textContent = '+';
+        button.append(name, mark);
+        button.addEventListener('click', () => chooseService(service.id));
+        list.appendChild(button);
+        const option = document.createElement('option');
+        option.value = service.id;
+        option.textContent = service.title[currentLang];
+        choice.appendChild(option);
       });
-
-      if (filtered.length === 0) {
-        grid.className = 'mt-10 grid grid-cols-1';
-        grid.innerHTML = `
-          <div class="text-center py-12 text-slate-400 glass-panel rounded-2xl">
-            ${currentLang === 'de' ? 'Keine Services für Ihre Suche gefunden.' : 'No services matched your search.'}
-          </div>
-        `;
-        return;
-      }
-
-      if (currentViewMode === 'grid') {
-        grid.className = 'services-photo mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7';
-        filtered.forEach(srv => {
-          const card = document.createElement('div');
-          card.className = 'glass-panel service-card rounded-2xl overflow-hidden flex flex-col justify-between group cursor-pointer';
-          card.onclick = () => openServiceModal(srv.id);
-          card.tabIndex = 0;
-          card.setAttribute('role', 'button');
-          card.setAttribute('aria-label', srv.title[currentLang]);
-          card.addEventListener('keydown', (event) => { if (event.target === card && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); openServiceModal(srv.id); } });
-
-          // Subtle 3D tilt on desktop pointer
-          card.addEventListener('mousemove', (e) => {
-            if (window.innerWidth < 1024) return;
-            const rect = card.getBoundingClientRect();
-            const x = (e.clientX - rect.left) / rect.width - 0.5;
-            const y = (e.clientY - rect.top) / rect.height - 0.5;
-            card.style.transform = `perspective(900px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg) translateY(-5px)`;
-          });
-          card.addEventListener('mouseleave', () => {
-            card.style.transform = '';
-          });
-
-          card.innerHTML = `
-            <div>
-              <div class="relative h-48 overflow-hidden bg-obsidian-950">
-                <img
-                  src="${srv.image}"
-                  onerror="this.src='https://placehold.co/800x500/0D1015/DC2626?text=NSA+Security'"
-                  alt="${srv.title[currentLang]}"
-                  class="card-img w-full h-full object-cover opacity-85"
-                  loading="lazy"
-                />
-                <div class="absolute inset-0 bg-gradient-to-t from-obsidian-850 via-obsidian-950/35 to-transparent"></div>
-                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-obsidian-950/85 backdrop-blur border border-white/10 text-[10px] font-mono uppercase tracking-wider text-champagne-400">
-                  ${srv.catLabel[currentLang]}
-                </span>
-                <span class="service-icon-badge absolute top-3 right-3 px-2 py-1 rounded-lg bg-crimson-600 text-white text-[11px] font-mono font-bold shadow">
-                  ${serviceIcon(srv.id)}
-                </span>
-              </div>
-
-              <div class="p-6 pb-3">
-                <h3 class="font-display font-bold text-lg text-white group-hover:text-crimson-400 transition-colors">
-                  ${srv.title[currentLang]}
-                </h3>
-                <p class="text-sm text-slate-400 mt-2.5 leading-relaxed">
-                  ${srv.short[currentLang]}
-                </p>
-              </div>
-            </div>
-
-            <div class="px-6 pb-6 pt-3">
-              <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs font-semibold">
-                <span class="text-slate-300 group-hover:text-white transition flex items-center gap-1.5">
-                  <span>${i18n[currentLang].card_details}</span>
-                  <svg class="w-3.5 h-3.5 text-crimson-500 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                </span>
-                <span onclick="event.stopPropagation(); selectServiceAndScroll('${srv.title[currentLang].replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-crimson-600 text-slate-200 hover:text-white transition">
-                  ${i18n[currentLang].card_inquire}
-                </span>
-              </div>
-            </div>
-          `;
-          grid.appendChild(card);
-        });
-      } else {
-        // Compact Tactical Matrix View
-        grid.className = 'mt-10 grid grid-cols-1 md:grid-cols-2 gap-4';
-        filtered.forEach(srv => {
-          const row = document.createElement('div');
-          row.className = 'service-row glass-panel rounded-2xl p-4 flex items-center justify-between gap-4 hover:border-crimson-500/50 transition cursor-pointer group';
-          row.tabIndex = 0;
-          row.setAttribute('role', 'button');
-          row.setAttribute('aria-label', srv.title[currentLang]);
-          row.addEventListener('keydown', event => { if (event.target === row && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); openServiceModal(srv.id); } });
-          row.onclick = () => openServiceModal(srv.id);
-
-          row.innerHTML = `
-            <div class="flex items-center gap-4 min-w-0">
-              <img src="${srv.image}" alt="" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-white/10" />
-              <div class="min-w-0">
-                <div class="flex items-center gap-2">
-                  <span class="text-[10px] font-mono text-crimson-400 font-bold">#${String(srv.id + 1).padStart(2, '0')}</span>
-                  <span class="text-[10px] font-mono text-champagne-400 uppercase truncate">${srv.catLabel[currentLang]}</span>
-                </div>
-                <h3 class="font-display font-bold text-base text-white group-hover:text-crimson-400 transition truncate mt-0.5">
-                  ${srv.title[currentLang]}
-                </h3>
-                <p class="text-xs text-slate-400 truncate mt-1">${srv.short[currentLang]}</p>
-              </div>
-            </div>
-            <button onclick="event.stopPropagation(); selectServiceAndScroll('${srv.title[currentLang].replace(/'/g, "\\'")}')" class="shrink-0 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-crimson-600 text-xs font-semibold text-white transition">
-              ${i18n[currentLang].card_inquire} <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14 M13 6l6 6-6 6" /></svg>
-            </button>
-          `;
-          grid.appendChild(row);
-        });
-      }
+      detail.hidden = !filtered.length;
+      choice.disabled = !filtered.length;
+      empty.hidden = !!filtered.length;
+      empty.textContent = currentLang === 'de' ? 'Keine Leistungen für Ihre Suche gefunden.' : 'No services matched your search.';
+      if (filtered.length) chooseService(selectedServiceId);
     }
 
-    function setViewMode(mode) {
-      currentViewMode = mode;
-      const gBtn = document.getElementById('view-grid-btn');
-      const mBtn = document.getElementById('view-matrix-btn');
-      if (mode === 'grid') {
-        gBtn.className = 'p-2 rounded-lg bg-crimson-600 text-white transition';
-        mBtn.className = 'p-2 rounded-lg text-slate-400 hover:text-white transition';
-      } else {
-        mBtn.className = 'p-2 rounded-lg bg-crimson-600 text-white transition';
-        gBtn.className = 'p-2 rounded-lg text-slate-400 hover:text-white transition';
-      }
-      renderServices();
+    function chooseService(id) {
+      const service = servicesData.find(item => item.id === id);
+      if (!service) return;
+      selectedServiceId = id;
+      const choice = document.getElementById('service-choice');
+      if ([...choice.options].some(option => Number(option.value) === id)) choice.value = String(id);
+      document.querySelectorAll('.service-list-item').forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.serviceId) === id)));
+      const detail = document.getElementById('service-detail');
+      detail.innerHTML = `
+        <div class="service-detail-image"><img src="${service.image}" alt="" loading="eager"><span>NSA SECURITY</span></div>
+        <div class="service-detail-content">
+          <div class="service-detail-topline"><span>${i18n[currentLang].srv_our_service}</span><span>${service.catLabel[currentLang]}</span></div>
+          <h3>${service.title[currentLang]}</h3>
+          <p class="service-detail-description">${service.short[currentLang]}</p>
+          <div class="service-detail-actions"><button type="button" class="service-detail-primary">${i18n[currentLang].srv_consult}</button><button type="button" class="service-detail-secondary">${i18n[currentLang].srv_more}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
+          <p class="service-detail-note">${i18n[currentLang].srv_personal}</p>
+        </div>`;
+      detail.querySelector('.service-detail-image img').addEventListener('error', event => {
+        event.currentTarget.src = 'assets/vienna-hero.jpg';
+      }, { once: true });
+      detail.querySelector('.service-detail-primary').addEventListener('click', () => selectServiceAndScroll(service.title[currentLang]));
+      detail.querySelector('.service-detail-secondary').addEventListener('click', () => openServiceModal(service.id));
     }
 
     function filterServices(category) {
@@ -1086,13 +1020,15 @@
         enBtn.className = 'px-2.5 py-1.5 text-xs font-bold rounded-lg transition-all text-slate-400 hover:text-white flex items-center gap-1';
         document.querySelectorAll('.lang-btn-mobile-de').forEach(b => b.className = 'lang-btn-mobile-de px-2 py-1 text-xs font-bold rounded bg-crimson-600 text-white');
         document.querySelectorAll('.lang-btn-mobile-en').forEach(b => b.className = 'lang-btn-mobile-en px-2 py-1 text-xs font-bold rounded text-slate-400');
-        document.getElementById('service-search').placeholder = 'Service suchen (z.B. Detektei, ÖNORM)...';
+        document.getElementById('service-search').placeholder = 'Leistung suchen …';
+        document.getElementById('service-search').setAttribute('aria-label', 'Leistung suchen');
       } else {
         enBtn.className = 'px-2.5 py-1.5 text-xs font-bold rounded-lg transition-all bg-crimson-600 text-white shadow-sm flex items-center gap-1';
         deBtn.className = 'px-2.5 py-1.5 text-xs font-bold rounded-lg transition-all text-slate-400 hover:text-white flex items-center gap-1';
         document.querySelectorAll('.lang-btn-mobile-en').forEach(b => b.className = 'lang-btn-mobile-en px-2 py-1 text-xs font-bold rounded bg-crimson-600 text-white');
         document.querySelectorAll('.lang-btn-mobile-de').forEach(b => b.className = 'lang-btn-mobile-de px-2 py-1 text-xs font-bold rounded text-slate-400');
-        document.getElementById('service-search').placeholder = 'Search services (e.g. Detective, ÖNORM)...';
+        document.getElementById('service-search').placeholder = 'Search services …';
+        document.getElementById('service-search').setAttribute('aria-label', 'Search services');
       }
 
       document.querySelectorAll('[data-i18n]').forEach(el => {
