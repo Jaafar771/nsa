@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="editorial.css" />
   <link rel="stylesheet" href="studio.css" />
   <link rel="stylesheet" href="experience.css" />
+  <link rel="stylesheet" href="finishing.css" />
 </head>
 <body class="antialiased selection:bg-crimson-600 selection:text-white pb-16 sm:pb-0">
 
@@ -61,7 +62,7 @@
       <nav class="nav-desktop" aria-label="Hauptnavigation">
         <a href="#services" data-i18n="nav_services">Leistungen</a><a href="#assistant" data-i18n="nav_check">Sicherheits-Assistent</a><a href="#innovation" data-i18n="nav_tech">DJI Matrice 4T</a><a href="#about" data-i18n="nav_about">Historie &amp; ISO</a>
       </nav>
-      <div class="nav-actions"><div class="nav-language" role="group" aria-label="Sprache wählen / Choose language"><span class="language-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 4 6 4 9s-1 6-4 9c-3-3-4-6-4-9s1-6 4-9Z"/></svg></span><button id="lang-de" onclick="setLanguage('de')" aria-label="Deutsch">DE</button><button id="lang-en" onclick="setLanguage('en')" aria-label="English">EN</button></div><a href="#contact" class="nav-contact" data-i18n="nav_cta">24/7 Beratung</a><button id="mobile-menu-btn" class="nav-menu-button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-menu"><svg id="menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg id="menu-icon-close" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <div class="nav-actions"><div class="nav-language" role="group" aria-label="Sprache wählen / Choose language"><span class="language-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8.5"/><path d="M3.8 12h16.4M12 3.5c2.2 2.2 3.3 5.1 3.3 8.5s-1.1 6.3-3.3 8.5C9.8 18.3 8.7 15.4 8.7 12s1.1-6.3 3.3-8.5ZM5.6 7.4c1.9 1 4 1.5 6.4 1.5s4.5-.5 6.4-1.5M5.6 16.6c1.9-1 4-1.5 6.4-1.5s4.5.5 6.4 1.5"/></svg></span><button id="lang-de" onclick="setLanguage('de')" aria-label="Deutsch">DE</button><button id="lang-en" onclick="setLanguage('en')" aria-label="English">EN</button></div><a href="#contact" class="nav-contact" data-i18n="nav_cta">24/7 Beratung</a><button id="mobile-menu-btn" class="nav-menu-button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-menu"><svg id="menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg id="menu-icon-close" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     </div>
     <nav id="mobile-menu" class="nav-drawer hidden" aria-label="Mobile Navigation"><a href="#services" onclick="closeMobileMenu()" data-i18n="nav_services">Leistungen</a><a href="#assistant" onclick="closeMobileMenu()" data-i18n="nav_check">Sicherheits-Assistent</a><a href="#innovation" onclick="closeMobileMenu()" data-i18n="nav_tech">DJI Matrice 4T</a><a href="#about" onclick="closeMobileMenu()" data-i18n="nav_about">Historie &amp; ISO</a><div class="mobile-languages"><button class="lang-btn-mobile-de" onclick="setLanguage('de')">DE</button><button class="lang-btn-mobile-en" onclick="setLanguage('en')">EN</button></div><a href="tel:+43810977688" class="mobile-call">+43 (0) 810 977 688</a></nav>
   </header>
@@ -653,9 +654,9 @@ Mit Verantwortung.</h1><p data-i18n="studio_hero_copy">Für Menschen, Unternehme
         </div>
       </div>
 
-      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div class="footer-bottom pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
         <p>© 2026 NSA Bewachungs-Detektei GmbH (National Security Austria). <span data-i18n="rights">Alle Rechte vorbehalten.</span></p>
-        <p class="footer-credit" data-i18n="footer_locations">Wien · Leobersdorf · Österreich</p>
+        <div class="footer-bottom-right"><p class="footer-credit" data-i18n="footer_locations">Wien · Leobersdorf · Österreich</p><a href="#home" class="footer-top"><span data-i18n="footer_to_top">Nach oben</span><span aria-hidden="true">↑</span></a></div>
       </div>
     </div>
   </footer>
