@@ -22,6 +22,8 @@
   <link rel="stylesheet" href="studio.css" />
   <link rel="stylesheet" href="experience.css" />
   <link rel="stylesheet" href="finishing.css" />
+  <link rel="stylesheet" href="footer-redesign.css" />
+  <link rel="stylesheet" href="uiverse-cards.css" />
 </head>
 <body class="antialiased selection:bg-crimson-600 selection:text-white pb-16 sm:pb-0">
 
@@ -173,6 +175,19 @@ Mit Verantwortung.</h1><p data-i18n="studio_hero_copy">Für Menschen, Unternehme
       <!-- Services Container -->
       <div id="services-grid" class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
         <!-- Cards injected dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- From Uiverse.io by Spacious74 - https://uiverse.io/Spacious74/warm-hound-89
+       MIT License, Copyright (c) Spacious74 (VishalS) -->
+  <section class="principles-section" aria-labelledby="principles-heading">
+    <div class="principles-wrap">
+      <div class="principles-heading reveal"><div><p data-i18n="principles_badge">WORAUF ES ANKOMMT</p><h2 id="principles-heading" data-i18n="principles_title">Was uns auszeichnet.</h2></div><p data-i18n="principles_intro">Sicherheit braucht Erfahrung, Vertrauen und einen klaren Blick für das Wesentliche.</p></div>
+      <div class="principles-grid">
+        <div class="uiverse-shell reveal"><article class="uiverse-card"><span class="principles-number">01 / 03</span><h3 data-i18n="principle_1_title">Prävention</h3><p data-i18n="principle_1_copy">Wir erkennen Risiken früh und entwickeln passende Schutzmaßnahmen für Ihre Situation.</p></article></div>
+        <div class="uiverse-shell reveal"><article class="uiverse-card"><span class="principles-number">02 / 03</span><h3 data-i18n="principle_2_title">Diskretion</h3><p data-i18n="principle_2_copy">Vertrauliche Anliegen behandeln wir mit der nötigen Sorgfalt und Zurückhaltung.</p></article></div>
+        <div class="uiverse-shell reveal"><article class="uiverse-card"><span class="principles-number">03 / 03</span><h3 data-i18n="principle_3_title">Erreichbarkeit</h3><p data-i18n="principle_3_copy">Unsere Notrufzentrale ist rund um die Uhr für Sie erreichbar.</p></article></div>
       </div>
     </div>
   </section>
@@ -600,64 +615,44 @@ Mit Verantwortung.</h1><p data-i18n="studio_hero_copy">Für Menschen, Unternehme
   </section>
 
   <!-- FOOTER -->
-  <footer class="site-footer bg-obsidian-950 border-t border-white/10 pt-16 pb-10 text-slate-400">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="footer-intro"><div><p data-i18n="footer_kicker_new">PERSÖNLICH FÜR SIE DA</p><h2 data-i18n="footer_headline_new">Sicherheit beginnt mit einem Gespräch.</h2><p class="footer-intro-copy" data-i18n="footer_intro_copy">Erzählen Sie uns, was Sie schützen möchten. Wir sind persönlich für Sie da.</p></div><div class="footer-intro-actions"><a href="#contact" class="footer-cta" data-i18n="footer_cta_new">Kontakt aufnehmen</a><a class="footer-phone" href="tel:+43810977688"><small data-i18n="ops_available">24/7 für Sie erreichbar</small><strong>+43 (0) 810 977 688</strong></a></div></div>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
-        <!-- Brand Column -->
-        <div class="space-y-4">
-          <a href="#home" class="footer-brand"><img src="assets/logo.png" alt="NSA Security"><span><strong>NSA SECURITY</strong><small>NATIONAL SECURITY AUSTRIA</small></span></a>
-          <p class="text-sm leading-relaxed" data-i18n="footer_about">
-            Seit 2004 begleiten wir Menschen, Unternehmen und öffentliche Einrichtungen mit Sicherheits- und Ermittlungsdienstleistungen – in Österreich und international.
-          </p>
-          <div class="text-xs font-mono text-slate-500">
-            FN 244891z • Landesgericht Wiener Neustadt
-          </div>
+  <footer class="site-footer footer-redesign">
+    <div class="footer-shell">
+      <div class="footer-hero-v2">
+        <div class="footer-hero-copy">
+          <p class="footer-eyebrow-v2"><span></span><span data-i18n="footer_kicker_new">PERSÖNLICH FÜR SIE DA</span></p>
+          <h2 data-i18n="footer_headline_new">Sicherheit beginnt mit einem Gespräch.</h2>
+          <p class="footer-description-v2" data-i18n="footer_intro_copy">Erzählen Sie uns, was Sie schützen möchten. Wir sind persönlich für Sie da.</p>
+          <a href="#contact" class="footer-action-v2"><span data-i18n="footer_cta_new">Kontakt aufnehmen</span><span aria-hidden="true">↗</span></a>
         </div>
-
-        <!-- Core Services -->
-        <div>
-          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4" data-i18n="footer_srv_title">Kernleistungen</h4>
-          <ul class="space-y-2.5 text-sm">
-            <li><button onclick="openServiceModal(0)" class="hover:text-white transition text-left" data-i18n="fs_1">24h-Notrufzentrale & Alarmbetreuung</button></li>
-            <li><button onclick="openServiceModal(1)" class="hover:text-white transition text-left" data-i18n="fs_2">Objektschutz & Werkschutz</button></li>
-            <li><button onclick="openServiceModal(2)" class="hover:text-white transition text-left" data-i18n="fs_3">Personenschutz & VIP-Begleitung</button></li>
-            <li><button onclick="openServiceModal(3)" class="hover:text-white transition text-left" data-i18n="fs_4">Detektei & Ermittlungsdienste</button></li>
-            <li><button onclick="openServiceModal(5)" class="hover:text-white transition text-left" data-i18n="fs_5">Datenträgervernichtung ÖNORM S 2109-4</button></li>
-          </ul>
-        </div>
-
-        <!-- Navigation -->
-        <div>
-          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4" data-i18n="footer_nav_title">Unternehmen</h4>
-          <ul class="space-y-2.5 text-sm">
-            <li><a href="#services" class="hover:text-white transition" data-i18n="nav_services">Leistungen</a></li>
-            <li><a href="#assistant" class="hover:text-white transition" data-i18n="nav_check">Sicherheits-Assistent</a></li>
-            <li><a href="#innovation" class="hover:text-white transition" data-i18n="nav_tech">DJI Matrice 4T Command</a></li>
-            <li><a href="#about" class="hover:text-white transition" data-i18n="nav_about">Historie & ISO</a></li>
-            <li><a href="#contact" class="hover:text-white transition" data-i18n="nav_contact">Standorte & Kontakt</a></li>
-          </ul>
-        </div>
-
-        <!-- Contact & Legal -->
-        <div>
-          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4" data-i18n="footer_legal_title">Kontakt & Rechtliches</h4>
-          <ul class="space-y-2.5 text-sm">
-            <li><a href="tel:+43810977688" class="footer-contact-item text-white font-mono hover:text-crimson-400 transition"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7.1 3.8 9.8 7l-1.5 2.3a14 14 0 0 0 6.4 6.4l2.3-1.5 3.2 2.7-.9 2.5c-.2.6-.8 1-1.5 1C9.8 20.1 3.9 14.2 3.6 6.2c0-.7.4-1.3 1-1.5l2.5-.9Z"/></svg><span>+43 (0) 810 977 688</span></a></li>
-            <li><a href="mailto:office@nsa-security.at" class="footer-contact-item hover:text-white transition"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>office@nsa-security.at</span></a></li><li class="footer-contact-item footer-addresses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 10c0 5-7 10-7 10s-7-5-7-10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></svg><span>Kärntner Straße 17/12 · 1010 Wien<br>Aredstraße 7 / Top 310 · 2544 Leobersdorf</span></li>
-            <li class="pt-2 flex flex-wrap gap-3 text-xs">
-              <button onclick="openLegalModal('impressum')" class="underline hover:text-white" data-i18n="leg_imp">Impressum</button>
-              <button onclick="openLegalModal('datenschutz')" class="underline hover:text-white" data-i18n="leg_priv">Datenschutz</button>
-              <button onclick="openLegalModal('agb')" class="underline hover:text-white" data-i18n="leg_agb">AGB</button>
-            </li>
-          </ul>
+        <div class="footer-direct-v2">
+          <div class="footer-direct-heading"><span class="footer-direct-dot"></span><span data-i18n="ops_available">24/7 für Sie erreichbar</span></div>
+          <p data-i18n="footer_direct_prompt">Ein direkter Draht zu uns.</p>
+          <a class="footer-direct-phone" href="tel:+43810977688">+43 (0) 810 977 688 <span aria-hidden="true">↗</span></a>
+          <a class="footer-direct-mail" href="mailto:office@nsa-security.at">office@nsa-security.at <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-
-      <div class="footer-bottom pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-        <p>© 2026 NSA Bewachungs-Detektei GmbH (National Security Austria). <span data-i18n="rights">Alle Rechte vorbehalten.</span></p>
-        <div class="footer-bottom-right"><p class="footer-credit" data-i18n="footer_locations">Wien · Leobersdorf · Österreich</p><a href="#home" class="footer-top"><span data-i18n="footer_to_top">Nach oben</span><span aria-hidden="true">↑</span></a></div>
+      <div class="footer-main-v2">
+        <div class="footer-identity-v2">
+          <a href="#home" class="footer-mark-v2"><img src="assets/logo.png" alt="NSA Security"><span><strong>NSA SECURITY</strong><small>NATIONAL SECURITY AUSTRIA</small></span></a>
+          <p data-i18n="footer_about">Seit 2004 begleiten wir Menschen, Unternehmen und öffentliche Einrichtungen mit Sicherheits- und Ermittlungsdienstleistungen – in Österreich und international.</p>
+          <span class="footer-register-v2">FN 244891z · Landesgericht Wiener Neustadt</span>
+        </div>
+        <nav class="footer-nav-v2" aria-label="Footer Navigation">
+          <h3 data-i18n="footer_nav_title">Unternehmen</h3>
+          <a href="#services"><span data-i18n="nav_services">Leistungen</span><span aria-hidden="true">↗</span></a>
+          <a href="#assistant"><span data-i18n="nav_check">Sicherheits-Assistent</span><span aria-hidden="true">↗</span></a>
+          <a href="#innovation"><span data-i18n="nav_tech">DJI Matrice 4T</span><span aria-hidden="true">↗</span></a>
+          <a href="#about"><span data-i18n="nav_about">Historie &amp; ISO</span><span aria-hidden="true">↗</span></a>
+          <a href="#contact"><span data-i18n="nav_contact">Kontakt</span><span aria-hidden="true">↗</span></a>
+        </nav>
+        <section class="footer-offices-v2" aria-labelledby="footer-offices-heading">
+          <h3 id="footer-offices-heading" data-i18n="footer_offices_title">Unsere Standorte</h3>
+          <div class="footer-office-v2"><span>01</span><div><strong data-i18n="footer_vienna_office">Wien</strong><address>Kärntner Straße 17/12<br>1010 Wien</address></div></div>
+          <div class="footer-office-v2"><span>02</span><div><strong>Leobersdorf</strong><address>Aredstraße 7 / Top 310<br>2544 Leobersdorf</address></div></div>
+        </section>
       </div>
+      <div class="footer-services-v2"><p data-i18n="footer_srv_title">Kernleistungen</p><div><button onclick="openServiceModal(0)" data-i18n="fs_1">24h-Notrufzentrale &amp; Alarmbetreuung</button><button onclick="openServiceModal(1)" data-i18n="fs_2">Objektschutz &amp; Werkschutz</button><button onclick="openServiceModal(2)" data-i18n="fs_3">Personenschutz &amp; VIP-Begleitung</button><button onclick="openServiceModal(3)" data-i18n="fs_4">Detektei &amp; Ermittlungsdienste</button><button onclick="openServiceModal(5)" data-i18n="fs_5">Datenträgervernichtung ÖNORM S 2109-4</button></div></div>
+      <div class="footer-baseline-v2"><p>© 2026 NSA Bewachungs-Detektei GmbH. <span data-i18n="rights">Alle Rechte vorbehalten.</span></p><div class="footer-legal-v2"><button onclick="openLegalModal('impressum')" data-i18n="leg_imp">Impressum</button><button onclick="openLegalModal('datenschutz')" data-i18n="leg_priv">Datenschutz</button><button onclick="openLegalModal('agb')" data-i18n="leg_agb">AGB</button></div><a class="footer-back-v2" href="#home"><span data-i18n="footer_to_top">Nach oben</span><span aria-hidden="true">↑</span></a></div>
     </div>
   </footer>
 
